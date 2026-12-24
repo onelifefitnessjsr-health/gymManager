@@ -1,0 +1,35 @@
+.staff-shell .expenses-page h2 { letter-spacing: normal; }
+.staff-shell .expenses-page :is(input, textarea) { border-radius: var(--radius-lg); }
+
+.expense-month-trigger { anchor-name: --expense-month; }
+
+.expense-month-picker {
+  inset: 0;
+  margin: auto;
+  width: min(17rem, calc(100vw - 2rem));
+  height: fit-content;
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+}
+
+@supports (position-area: block-end) {
+  .expense-month-picker {
+    position-anchor: --expense-month;
+    position-area: block-end span-inline-end;
+    position-try-fallbacks: flip-block, flip-inline;
+    inset: auto;
+    margin: 0.5rem 0;
+    justify-self: start;
+  }
+}
+
+.expense-year-button {
+  display: grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.5rem;
+}
+
+.expense-year-button:enabled:hover { background-color: var(--control); }
+.expense-year-button:disabled { opacity: 0.35; }

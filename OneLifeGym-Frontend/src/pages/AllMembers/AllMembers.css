@@ -1,0 +1,25 @@
+.all-members-page .staff-members-table th {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.all-members-page .staff-members-table :is(th, td):first-child:not([colspan]) { padding-inline-start: .5rem; }
+.all-members-page .staff-members-table :is(th, td):last-child:not([colspan]) { padding-inline-end: .5rem; }
+.all-members-page .staff-members-table tbody tr:last-child { border-bottom: 0; }
+.all-members-page .staff-members-table tbody tr:is(:hover, :focus-within) { background: var(--color-gray-50); }
+
+@media (max-width: 1023px) {
+  .all-members-page .staff-members-table :is(th, td):not([colspan]) { padding-inline: .625rem; }
+  .all-members-page .staff-members-table td:nth-child(4) { white-space: nowrap; }
+}
+
+.members-cards > button {
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  padding-inline: .5rem;
+}
+
+.members-cards > button + button { border-top: 1px solid var(--edge); }
+.members-cards > button:is(:hover, :focus-visible, :active) { background: var(--color-gray-50); }
+.members-cards > button:focus-visible { outline-offset: -2px; }

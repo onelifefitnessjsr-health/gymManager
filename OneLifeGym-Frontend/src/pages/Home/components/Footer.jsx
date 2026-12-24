@@ -1,0 +1,28 @@
+import { Link } from "react-router-dom";
+import { ArrowUp } from "lucide-react";
+import gym from "@/config/gym.config";
+import SiteBrand from "@/components/public-site/SiteBrand";
+
+export default function Footer({ onLogin }) {
+  return (
+    <footer className="life-footer">
+      <div className="life-wrap">
+        <div className="life-footlinks">
+          <SiteBrand landing />
+          <a href="#programs">Programs</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#membership">Membership</a>
+          <Link to="/workout-guide">Workout guide</Link>
+          {onLogin ? <button onClick={onLogin}>Member login</button> : <Link to="/user-register">Online registration</Link>}
+          <a href="#home" aria-label="Back to top" className="life-circle"><ArrowUp /></a>
+        </div>
+        <div className="life-credits">
+          <span>© {new Date().getFullYear()} {gym.name}, {gym.city}. {gym.tagline}.</span>
+          <span>Check with your doctor before starting a new training program.</span>
+          <span>Music · “Embrace” by Sappheiros</span>
+          <a href="https://synapselabs.vercel.app/" target="_blank" rel="noreferrer">Designed by Synapse Labs</a>
+        </div>
+      </div>
+    </footer>
+  );
+}
