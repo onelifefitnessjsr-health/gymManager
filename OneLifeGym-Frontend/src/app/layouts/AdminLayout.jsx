@@ -1,8 +1,18 @@
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
+import { LoaderCircle } from 'lucide-react';
 import useAddMemberDraft from '@/components/members/useAddMemberDraft';
 import Sidebar from '@/components/sidebar/Sidebar';
 import '@/styles/staff.css';
+
+const pageLoading = (
+  <div role="status" aria-live="polite" className="grid min-h-[50dvh] place-items-center p-6 text-sm text-(--muted)">
+    <span className="inline-flex items-center gap-2">
+      <LoaderCircle size={18} className="animate-spin" aria-hidden="true"/>
+      Loading page…
+    </span>
+  </div>
+);
 
 const desktopScreen = window.matchMedia('(min-width: 64rem)');
 const AddMemberModal = lazy(() => import('@/components/members/AddMemberModal'));
@@ -14,11 +24,13 @@ export default function AdminLayout() {
     catch { return false; }
   });
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [pendingPath, setPendingPath] = useState(null);
   const { pathname } = useLocation();
   const { openAddMember, draftId, isOpen, closeAddMember, clearAddMember } = useAddMemberDraft();
 
   useLayoutEffect(() => {
     setMobileOpen(false);
+    setPendingPath(null);
   }, [pathname]);
 
   useEffect(() => {
@@ -38,20 +50,25 @@ export default function AdminLayout() {
   }
 
   function navigateFromMenu(event) {
-    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const target = event.currentTarget?.pathname;
     setMobileOpen(false);
+    if (target && target !== pathname) setPendingPath(target);
     window.scrollTo({ top: 0, behavior: 'instant' });
   }
 
   const expanded = desktop ? !collapsed : mobileOpen;
+  const switching = pendingPath && pendingPath !== pathname;
   return (
     <div className="staff-shell flex min-h-dvh overflow-x-clip">
       <Sidebar desktop={desktop} expanded={expanded} onToggle={toggle}
         onNavigate={navigateFromMenu} key={pathname}/>
       <main className="admin-root min-w-0 flex-1 overflow-x-hidden">
-        <Suspense fallback={<p role="status" className="p-5">Loading…</p>}>
-          <Outlet context={{ desktop, expanded, toggle, openAddMember }}/>
-        </Suspense>
+        {switching ? pageLoading : (
+          <Suspense key={pathname} fallback={pageLoading}>
+            <Outlet context={{ desktop, expanded, toggle, openAddMember }}/>
+          </Suspense>
+        )}
         {/* Keep the form mounted outside the route outlet and inside the staff styles. */}
         {draftId !== undefined && <Suspense fallback={null}>
           <AddMemberModal key={draftId} isOpen={isOpen} onClose={closeAddMember} onSaved={clearAddMember}/>
