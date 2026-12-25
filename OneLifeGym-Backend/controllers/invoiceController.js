@@ -1,3 +1,4 @@
+import { basename } from 'node:path';
 import Invoice from '../models/invoice.js';
 import { check, failure } from '../services/planTerms.js';
 import { invoicePdf, filename } from '../services/invoicePdf.js';
@@ -51,7 +52,16 @@ export async function listInvoices(req, res) {
 
 export async function serveInvoice(res, invoice, download = false) {
   check(invoice, 'Invoice not found.', 404);
-  const bytes = await invoicePdf(invoice);
+  let bytes;
+  try { bytes = await invoicePdf(invoice); }
+  catch (error) {
+    console.error('Invoice PDF generation failed', {
+      name: error?.name,
+      code: error?.code,
+      ...(error?.path && { file: basename(String(error.path)) }),
+    });
+    throw error;
+  }
   res.set({ 'Content-Type': 'application/pdf', 'Cache-Control': 'private, no-store',
     'X-Content-Type-Options': 'nosniff', 'Referrer-Policy': 'no-referrer',
     'Content-Disposition': (download ? 'attachment' : 'inline') + '; filename="' + filename(invoice) + '"' }).send(bytes);

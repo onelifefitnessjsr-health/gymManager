@@ -3,7 +3,18 @@
   "builds": [
     {
       "src": "api/app.js",
-      "use": "@vercel/node"
+      "use": "@vercel/node",
+      "config": {
+        "includeFiles": [
+          "config/invoice-logo.png",
+          "node_modules/@fontsource/noto-sans/package.json",
+          "node_modules/@fontsource/noto-sans/files/noto-sans-latin-700-normal.woff",
+          "node_modules/@fontsource/noto-sans-devanagari/package.json",
+          "node_modules/@fontsource/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-700-normal.woff",
+          "node_modules/pdfkit/js/data/**",
+          "node_modules/pdfkit/js/standard-fonts/**"
+        ]
+      }
     },
     {
       "src": "api/cron/subscriptionCron.js",
