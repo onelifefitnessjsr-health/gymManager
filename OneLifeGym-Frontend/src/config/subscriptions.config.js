@@ -5,6 +5,19 @@ export const SUBSCRIPTION_FILTERS = [
   { label: 'Upcoming', value: 'upcoming' },
   { label: 'Expired',  value: 'expired' },
 ];
+export const paymentMethodOptions = {
+  google_pay: 'Google Pay',
+  phonepe: 'PhonePe',
+  upi: 'UPI',
+  cash: 'Cash',
+  card: 'Card',
+  other: 'Other',
+};
+
+// Keep legacy keys so older recorded transactions and invoices still display cleanly.
 export const paymentMethodLabels = {
-  cash: 'Cash', upi: 'UPI', debit_card: 'Debit card', credit_card: 'Credit card', bank_transfer: 'Bank transfer',
+  ...paymentMethodOptions,
+  debit_card: 'Debit card',
+  credit_card: 'Credit card',
+  bank_transfer: 'Bank transfer',
 };

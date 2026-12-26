@@ -1,4 +1,4 @@
-# One Life Gym – Backend
+# 1 Life Fitness – Backend
 
 Node 20.19+ with Express and MongoDB (Mongoose 9). Emails through Resend, images on Cloudinary.
 
@@ -51,7 +51,7 @@ No account migration is needed. On rollout, request a fresh code for any reset o
 
 Use `node --test tests/email.test.js` for isolated checks with synthetic data. For a provider check, `node scripts/checkEmail.js` reads the private development settings and submits one sample approval to the [Resend delivery simulator](https://resend.com/docs/dashboard/emails/send-test-emails). This consumes one email from the provider quota. A sending-only key cannot retrieve events. Check the Resend dashboard for the simulated outcome. The script accepts no custom recipient and does not use MongoDB.
 
-## One Life Gym configuration and deployment
+## 1 Life Fitness configuration and deployment
 
 For first-time local setup, use `LOCAL_ADMIN_SETUP=true` in the private development file with a local MongoDB URI, localhost API host, development mode and a development JWT secret. Open http://localhost:5173/admin-signup to create the first local admin. Setup closes once an admin exists. Set the flag to false and restart to disable the endpoint. Standard email signup and password recovery still need MongoDB and email delivery.
 

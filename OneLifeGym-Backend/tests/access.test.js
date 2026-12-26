@@ -113,11 +113,14 @@ test('mounted application enforces account, gym and role boundaries', {
   await t.test('anonymous and manager access uses the mounted guards on all restricted routes', async () => {
     const restricted = [
       ['PUT','/admin/update-gym-name'], ['POST','/admin/managers'], ['POST','/admin/invite-manager'],
-      ['POST','/admin/reject-user/' + id], ['POST','/dashboard/add-field'],
-      ['GET','/member/get-members'], ['GET','/member/search'], ['GET','/member/get-birthdays'],
-      ['GET','/member/' + id], ['POST','/member/' + id + '/subscription'], ['GET','/member/' + id + '/subscriptions'],
+      ['GET','/admin/pending-user-approvals'], ['GET','/admin/pending-events'],
+      ['POST','/admin/approve-user/' + id], ['POST','/admin/reject-user/' + id], ['POST','/dashboard/add-field'],
+      ['POST','/member/add'], ['GET','/member/recent'], ['GET','/member/get-members'],
+      ['GET','/member/search'], ['GET','/member/get-birthdays'],
+      ['GET','/member/' + id], ['PUT','/member/' + id],
+      ['POST','/member/' + id + '/subscription'], ['GET','/member/' + id + '/subscriptions'],
       ['DELETE','/member/subscription/' + id], ['PUT','/member/subscription/' + id],
-      ['POST','/plans'], ['PUT','/plans/' + id],
+      ['GET','/plans'], ['POST','/plans'], ['PUT','/plans/' + id],
       ['GET','/finance/invoices'], ['GET','/finance/invoices/options'], ['GET','/finance/invoices/' + id + '/pdf'],
       ['POST','/finance/invoices/' + id + '/send'], ['GET','/finance/dashboard'], ['GET','/finance/data'],
       ['GET','/finance/summary'], ['GET','/finance/expenses'], ['POST','/finance/expenses'],
@@ -127,9 +130,7 @@ test('mounted application enforces account, gym and role boundaries', {
       await call('', method, path, undefined, 401);
       await call(manager, method, path, undefined, 403);
     }
-    for (const [method, path] of [['GET','/admin/pending-user-approvals'], ['GET','/admin/pending-events'],
-      ['POST','/admin/approve-user/' + id], ['POST','/member/add'], ['PUT','/member/' + id],
-      ['GET','/member/recent'], ['GET','/member/expired'], ['POST','/member/expiring-soon'], ['GET','/plans']]) {
+    for (const [method, path] of [['GET','/member/expired'], ['POST','/member/expiring-soon']]) {
       await call('', method, path, undefined, 401);
     }
     await call('', 'POST', '/auth/login', { data: other.email, password }, 401);
@@ -193,12 +194,18 @@ test('mounted application enforces account, gym and role boundaries', {
     await Subscription.create({ ...sub, user: pending._id, start_date: new Date(+now - 4 * DAY), end_date: new Date(+now - DAY) });
     await call(manager, 'POST', '/admin/approve-user/' + pending.id, {
       updatedAt: pending.updatedAt, planId: plan.id, version: plan.version, paymentMethod: 'cash'
+    }, 403);
+    await call(manager, 'PUT', '/member/' + pending.id, { name: 'Changed' }, 403);
+    await call(admin, 'POST', '/admin/approve-user/' + pending.id, {
+      updatedAt: pending.updatedAt, planId: plan.id, version: plan.version, paymentMethod: 'cash'
     }, 409);
-    await call(manager, 'PUT', '/member/' + pending.id, { name: 'Changed' }, 404);
+    await call(admin, 'PUT', '/member/' + pending.id, { name: 'Changed', pendingOnly: 'true' }, 404);
     await call(admin, 'POST', '/admin/reject-user/' + pending.id, {}, 404);
     const queue = '/admin/pending-user-approvals';
-    assert.equal((await (await call(manager, 'GET', queue + '?count=true')).json()).count, 0);
-    assert.equal((await (await call(manager, 'GET', queue)).json()).data.length, 0);
+    await call(manager, 'GET', queue + '?count=true', undefined, 403);
+    await call(manager, 'GET', queue, undefined, 403);
+    assert.equal((await (await call(admin, 'GET', queue + '?count=true')).json()).count, 0);
+    assert.equal((await (await call(admin, 'GET', queue)).json()).data.length, 0);
     assert.equal(await Subscription.countDocuments({ user: pending._id }), 1);
     assert.equal((await User.findById(pending._id)).is_approved, false);
   });
@@ -207,7 +214,7 @@ test('mounted application enforces account, gym and role boundaries', {
     const later = Date.now() + 5 * DAY + 1000;
     t.mock.method(Date, 'now', () => later);
     await call(admin, 'GET', '/auth/is-authenticated', undefined, 401);
-    await call(manager, 'GET', '/member/recent', undefined, 401);
+    await call(manager, 'GET', '/member/expired', undefined, 401);
   });
 
   await t.test('logout invalidates only that session and changing a manager gym invalidates the old session', async () => {
@@ -217,7 +224,7 @@ test('mounted application enforces account, gym and role boundaries', {
     await call(admin, 'GET', '/finance/data', undefined, 401);
     await call(second, 'GET', '/auth/is-authenticated');
     await Manager.updateOne({ _id: staff._id }, { gym_id: other._id });
-    await call(manager, 'GET', '/member/recent', undefined, 401);
+    await call(manager, 'GET', '/member/expired', undefined, 401);
     await call('', 'POST', '/auth/login', { data: staff.email, password }, 401);
   });
 

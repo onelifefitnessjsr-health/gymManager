@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { NavLink, useNavigate } from 'react-router-dom';
-import { ChartNoAxesCombined, ClipboardCheck, Edit3, LayoutDashboard, Layers3, LogOut, PanelLeft, UserPlus, Users, Wallet, X } from 'lucide-react';
+// ClipboardCheck hidden with Approval Requests below (kept for future use).
+import { ChartNoAxesCombined, /* ClipboardCheck, */ Edit3, LayoutDashboard, Layers3, LogOut, PanelLeft, UserPlus, Users, Wallet, X } from 'lucide-react';
 import { toast } from 'react-hot-toast';
 import { useUser } from '@/app/context/useUser';
 import gymConfig from '@/config/gym.config';
@@ -13,6 +14,8 @@ const adminPages = [
   ['plans', 'Plans', <Layers3/>],
   ['finance', 'Analytics', <ChartNoAxesCombined/>],
   ['expenses', 'Expenses', <Wallet/>],
+  // Approval Requests hidden per client request (page code kept for future use).
+  // ['approval-requests', 'Approval Requests', <ClipboardCheck/>],
 ];
 
 const item = 'flex min-h-11 w-full items-center gap-3 rounded-xl px-3 py-2 text-left text-[15px] font-semibold leading-5 tracking-[-0.01em] transition-colors hover:bg-neutral-100 focus-visible:outline-offset-[-2px] group-data-[compact=true]:justify-center group-data-[compact=true]:px-0';
@@ -32,7 +35,6 @@ export default function Sidebar({ desktop, expanded, onToggle, onNavigate }) {
   const pages = [
     ['dashboard', 'Dashboard', <LayoutDashboard/>],
     ...(admin ? adminPages : []),
-    ['approval-requests', 'Approval Requests', <ClipboardCheck/>],
   ];
 
   async function handleLogout() {

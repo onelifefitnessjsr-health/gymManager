@@ -2,11 +2,16 @@ import PDFDocument from 'pdfkit';
 import barcode from 'jsbarcode';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
+import gym from '../config/gym.config.js';
 
 const resolve = createRequire(import.meta.url).resolve;
 const logo = fileURLToPath(new URL('../config/invoice-logo.png', import.meta.url));
 const date = value => value.toLocaleDateString('en-IN', { timeZone: 'Asia/Kolkata', day: '2-digit', month: 'short', year: 'numeric' });
-const methods = { cash: 'Cash', upi: 'UPI', debit_card: 'Debit card', credit_card: 'Credit card', bank_transfer: 'Bank transfer' };
+// Keep legacy method labels so older invoices still render cleanly.
+const methods = {
+  google_pay: 'Google Pay', phonepe: 'PhonePe', upi: 'UPI', cash: 'Cash', card: 'Card', other: 'Other',
+  debit_card: 'Debit card', credit_card: 'Credit card', bank_transfer: 'Bank transfer',
+};
 export const filename = invoice => invoice.number.replaceAll('/', '-') + '.pdf';
 
 const width = 288, left = 17, right = width - left, inner = right - left;
@@ -32,15 +37,6 @@ function wrap(value, limit, measure) {
   return lines;
 }
 
-function printLogo(pdf) {
-  // A neutral Color blend retains the shield's luminance without changing the site asset.
-  pdf.save().image(logo, width / 2 - 21, 15, { fit: [42, 42], align: 'center', valign: 'center' });
-  const state = pdf.ref({ Type: 'ExtGState', BM: 'Color' });
-  state.end();
-  pdf.page.ext_gstates.Mono = state;
-  pdf.addContent('/Mono gs').rect(width / 2 - 21, 15, 42, 42).fill('white').restore();
-}
-
 function printBarcode(pdf, number, y) {
   const code = {};
   barcode(code, number, { format: 'CODE128' });
@@ -54,8 +50,11 @@ function printBarcode(pdf, number, y) {
 }
 
 export function invoicePdf(i) {
+  const storedName = i.seller.name;
+  // Display the rebrand on older PDFs without rewriting the seller snapshot.
+  const sellerName = storedName.trim().toLowerCase() === 'one life gym' ? gym.name : storedName;
   return new Promise((resolvePdf, reject) => {
-    const pdf = new PDFDocument({ autoFirstPage: false, info: { Title: i.number, Author: i.seller.name } });
+    const pdf = new PDFDocument({ autoFirstPage: false, info: { Title: i.number, Author: sellerName } });
     const chunks = [];
     pdf.on('data', chunk => chunks.push(chunk));
     pdf.on('error', reject);
@@ -104,8 +103,8 @@ export function invoicePdf(i) {
       text('₹', x, y - size * .32, size, 'dev', 'right');
       if (value < 0) text('-', x - size * .65, y, size, bold, 'right');
     }
-    printLogo(pdf);
-    center(i.seller.name.toUpperCase(), 65, 19, 'Helvetica-Bold');
+    pdf.image(logo, width / 2 - 21, 15, { fit: [42, 42], align: 'center', valign: 'center' });
+    center(sellerName.toUpperCase(), 65, 19, 'Helvetica-Bold');
     let y = 90;
     for (const line of address) { center(line, y, 9); y += 11; }
     center(i.seller.phone, y + 3, 10, bold);
@@ -142,7 +141,7 @@ export function invoicePdf(i) {
     rule(y + 65);
     printBarcode(pdf, i.number, y + 80);
     center(i.number, y + 115, 9);
-    center('Thank you for choosing ' + i.seller.name + '!', y + 139, 10, bold);
+    center('Thank you for choosing ' + sellerName + '!', y + 139, 10, bold);
     center(i.seller.website.replace(/^https?:\/\//, ''), y + 155, 9);
     center('Computer-generated invoice', y + 171, 8);
     center('Membership payments are non-refundable.', y + 187, 9, bold);

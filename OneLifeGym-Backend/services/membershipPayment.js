@@ -1,6 +1,6 @@
 import { check, INDIA_OFFSET, money, numericField, parseDay, today } from './planTerms.js';
 
-export const paymentMethods = ['cash', 'upi', 'debit_card', 'credit_card', 'bank_transfer'];
+export const paymentMethods = ['google_pay', 'phonepe', 'upi', 'cash', 'card', 'other'];
 
 export function paymentDetails(input, role, firstMembership) {
   const admin = role === 'admin';

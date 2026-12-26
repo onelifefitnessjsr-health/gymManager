@@ -14,7 +14,7 @@ export default function ExpiringSoonCard({ query, onShowAll }) {
   const { data: items = [], isLoading, isError, refetch } = query;
   return (
     <StatusListCard
-      title="Expiring soon"
+      title="Renewal soon"
       state="soon"
       items={items}
       isLoading={isLoading}

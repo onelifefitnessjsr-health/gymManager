@@ -69,18 +69,15 @@ test('WhatsApp membership lifecycle in an isolated gym', { skip: process.env.TES
   const save = (user, data, first, role = 'admin') => withMember({ _id: user._id, gym_id: gym, is_approved: !first },
     m => assign(m, { ...input, ...data }, role, { approval: first }));
 
-  await t.test('pending registration stays silent, then approved payment sends one PDF and one admin text', async () => {
+  await t.test('pending registration stays silent, then approved payment sends one member PDF and no admin text', async () => {
     assert.equal(requests.length, 0);
     const sub = await save(pending, { registrationFee: 40, discount: 10 }, true);
-    assert.deepEqual(events(), [ids.welcome, ids.adminWelcome].sort());
+    assert.deepEqual(events(), [ids.welcome]);
     const receipt = requests.find(r => r.numbers === phone);
-    const alert = requests.find(r => r.numbers === process.env.WHATSAPP_ADMIN_NUMBER);
+    assert.equal(requests.find(r => r.numbers === process.env.WHATSAPP_ADMIN_NUMBER), undefined);
     assert.equal(receipt.variables_values.split('|')[2], '430.00');
     assert.match(receipt.media_url, /^https:\/\/example\.invalid\/finance\/invoice-media\/[a-f0-9]{64}\.pdf$/);
     assert.match(receipt.document_filename, /\.pdf$/);
-    assert.equal(alert.media_url, undefined);
-    assert.equal(alert.document_filename, undefined);
-    assert.match(alert.variables_values, /^Sample\|1\|Test plan\|430\.00\|.* IST\|/);
     assert.equal((await Invoice.findById(sub._id)).delivery, 'Accepted');
     assert.equal(await Finance.countDocuments(), 1);
     for (const r of requests) {
@@ -93,7 +90,7 @@ test('WhatsApp membership lifecycle in an isolated gym', { skip: process.env.TES
   await t.test('a prepaid renewal has its own document and suppresses obsolete expiry notices', async () => {
     requests.length = 0;
     await save(pending, { start_date: dateLabel(next(10)) }, false);
-    assert.deepEqual(events(), [ids.renewed, ids.adminRenewed].sort());
+    assert.deepEqual(events(), [ids.renewed]);
     assert.equal(requests.filter(r => r.media_url).length, 1);
     assert.equal(requests.find(r => r.media_url).numbers, phone);
     requests.length = 0;
@@ -120,29 +117,31 @@ test('WhatsApp membership lifecycle in an isolated gym', { skip: process.env.TES
     assert.equal(requests.find(r => r.message_id === ids.expired).numbers, phone);
     assert.ok(requests.every(r => !r.media_url));
     assert.equal((await Subscription.findById(last._id)).status, 'Expired');
-    assert.equal(await Notice.countDocuments({ gym, status: 'Accepted' }), 6);
+    assert.equal(await Notice.countDocuments({ gym, status: 'Accepted' }), 4);
   });
 
-  await t.test('manager cannot grant consent and admin receives a text even without a member mobile', async () => {
+  await t.test('manager cannot assign memberships and admin receives a text even without a member mobile', async () => {
     requests.length = 0;
     const member = await User.create({ gym_id: gym, name: 'No permission', phone_number: '9000000003' });
-    await save(member, { whatsappConsent: 'yes', invoiceConsent: 'yes' }, true, 'manager');
+    await assert.rejects(() => save(member, { whatsappConsent: 'yes', invoiceConsent: 'yes' }, true, 'manager'),
+      err => err.httpStatus === 403);
     assert.equal((await User.findById(member._id)).whatsappOptIn, false);
+    assert.equal(await Subscription.countDocuments({ user: member._id }), 0);
     const noPhone = await User.create({ gym_id: gym, name: 'No mobile' });
     await save(noPhone, {}, true);
     await runSubscriptionJob(next(6));
-    assert.deepEqual(events(), [ids.adminWelcome, ids.adminWelcome, ids.adminReminder, ids.adminReminder].sort());
+    assert.deepEqual(events(), [ids.adminReminder]);
     assert.ok(requests.every(r => r.numbers === process.env.WHATSAPP_ADMIN_NUMBER && !r.media_url));
   });
   await t.test('zero-value terms never generate a paid invoice', async () => {
     requests.length = 0;
     const member = await User.create({ gym_id: gym, name: 'No charge', phone_number: '9000000004' });
     const sub = await save(member, { discount: 400, whatsappConsent: 'yes' }, true);
-    assert.deepEqual(events(), [ids.noCharge, ids.adminWelcome].sort());
+    assert.deepEqual(events(), [ids.noCharge]);
     assert.equal(await Invoice.findById(sub._id), null);
     assert.ok(requests.every(r => !r.media_url));
   });
-  await t.test('pre-consented manager approval survives provider failure and no uncertain sends are repeated', async t => {
+  await t.test('pre-consented approval survives provider failure and no uncertain sends are repeated', async t => {
     const attempts = [];
     t.mock.method(globalThis, 'fetch', async (_url, options) => {
       const payload = JSON.parse(options.body);
@@ -151,14 +150,14 @@ test('WhatsApp membership lifecycle in an isolated gym', { skip: process.env.TES
       throw new Error('timeout');
     });
     const member = await User.create({ gym_id: gym, name: 'Sample', phone_number: '9000000005', whatsappOptIn: true });
-    const sub = await save(member, {}, true, 'manager');
+    const sub = await save(member, {}, true, 'admin');
     assert.equal((await Invoice.findById(sub._id)).delivery, 'Rejected');
-    assert.equal((await Notice.findOne({ subscription: sub._id })).status, 'Unknown');
+    assert.equal(await Notice.countDocuments({ subscription: sub._id }), 0);
     assert.equal(await Finance.countDocuments({ subscription: sub._id }), 1);
     assert.ok((await User.findById(member._id)).is_approved);
     const { afterPayment } = await import('../services/invoiceDelivery.js');
-    await afterPayment(gym, sub, 'manager', input, true);
-    assert.equal(attempts.length, 2);
+    await afterPayment(gym, sub, 'admin', input, true);
+    assert.equal(attempts.length, 1);
     assert.equal(attempts.filter(row => row.media_url).length, 1);
   });
 });

@@ -46,19 +46,16 @@ export async function sendInvoice(admin, id, automatic = false) {
 
 // The payment is committed. A provider failure must never roll it back.
 export async function afterPayment(admin, sub, role, input, first = false) {
-  const adminEvent = first ? 'adminWelcome' : 'adminRenewed';
+  // Admin payment alerts (enrollment and renewal) are disabled; only member messages run here.
   if (String(admin) !== process.env.GYM_ID || String(sub.gym_id) !== String(admin) ||
-      !(deliveryEnabled(admin) || enabledFor(admin, adminEvent) || enabledFor(admin, 'noCharge'))) return;
+      !(deliveryEnabled(admin) || enabledFor(admin, 'noCharge'))) return;
   try {
     const member = await User.findOne({ _id: sub.user, gym_id: admin, is_approved: true })
       .select('gym_id name serial_no phone_number whatsappOptIn is_approved is_banned').lean();
     if (!member) return;
     const amount = totalPaid(sub);
     const start = day(sub.start_date);
-    const recorded = new Date().toLocaleString('en-IN', {
-      timeZone: 'Asia/Kolkata', dateStyle: 'medium', timeStyle: 'short',
-    }) + ' IST';
-    const tasks = [notifyOnce(sub, adminEvent, member, { amount: amount.toFixed(2), start, recorded })];
+    const tasks = [];
     const once = role === 'admin' && input.whatsappConsent !== 'no' &&
       (input.whatsappConsent === 'once' || input.invoiceConsent === 'yes');
     if (!amount) tasks.push(notifyOnce(sub, 'noCharge', member, { start }));
@@ -66,6 +63,7 @@ export async function afterPayment(admin, sub, role, input, first = false) {
         enabledFor(admin, first ? 'welcome' : 'renewed')) {
       tasks.push(sendInvoice(admin, sub._id, true));
     }
+    if (!tasks.length) return;
     const results = await Promise.allSettled(tasks);
     if (results.some(r => r.status === 'rejected')) console.warn('Review WhatsApp payment notifications.');
   } catch {

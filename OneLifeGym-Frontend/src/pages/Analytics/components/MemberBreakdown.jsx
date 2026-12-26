@@ -28,6 +28,7 @@ export default function MemberBreakdown() {
   const { data, isPending, isError, refetch } = useMemberOverview();
   const stats = isError ? null : data?.stats;
   const genders = { Male: 'Male', Female: 'Female' };
+  if (stats?.gender.Couple) genders.Couple = 'Couple';
   if (stats?.gender.Other) genders.Other = 'Other';
   if (stats?.gender['Prefer not to say']) genders['Prefer not to say'] = 'Prefer not to say';
 

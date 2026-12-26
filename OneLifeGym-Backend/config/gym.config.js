@@ -1,9 +1,9 @@
-const name = "One Life Gym";
+const name = "1 Life Fitness";
 const websiteUrl = "https://onelifefitnessjsr.in";
 
 const gymConfig = {
   name,
-  shortName: "One Life",
+  shortName: "1 Life",
   appName: name + " Manager",
   websiteUrl,
   supportWhatsApp: "916204970407",

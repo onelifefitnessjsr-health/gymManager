@@ -1,7 +1,7 @@
 import cloudinary from '../config/cloudinary.js';
 import { check, parseDay, today, RequestError } from './planTerms.js';
 
-const genders = ['Male', 'Female', 'Other', 'Prefer not to say'];
+const genders = ['Male', 'Female', 'Couple', 'Other', 'Prefer not to say'];
 const gymTimes = ['morning', 'afternoon', 'evening'];
 export const pendingFields = 'name image serial_no email phone_number address dob gender gym_time requestedPlan createdAt updatedAt is_approved whatsappOptIn';
 export const profileFields = pendingFields + ' enrolledAt age height weight blood_group is_banned subscriptions';

@@ -127,7 +127,7 @@ export default function AddMemberModal({ isOpen, onClose, onSaved }) {
           <section className="border-t border-(--edge) pt-5">
             <SectionTitle>First subscription</SectionTitle>
             <PlanFields firstMembership/>
-            <div className="mt-3"><PaymentFields/></div>
+            <div className="mt-3"><PaymentFields isNewMember/></div>
             <p className="mt-3 text-xs text-(--muted)">Add the member after receiving the full payment.</p>
           </section>
 

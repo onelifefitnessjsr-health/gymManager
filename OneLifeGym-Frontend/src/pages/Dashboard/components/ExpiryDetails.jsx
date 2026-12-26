@@ -17,7 +17,7 @@ export default function ExpiryDetails({ member, onClose }) {
         {sub ? <div className="rounded-xl bg-zinc-100 p-4">
           <p className="font-bold">{sub.plan}</p>
           <p className="my-2 text-sm">{formatDate(sub.start_date)} – {formatDate(sub.end_date)}</p>
-          <span className="text-sm font-semibold">{sub.status === 'Active' && (member.days_left ?? sub.days_left - 1) <= 10 ? 'Expiring soon' : sub.status}</span>
+          <span className="text-sm font-semibold">{sub.status === 'Active' && (member.days_left ?? sub.days_left - 1) <= 10 ? 'Renewal soon' : sub.status}</span>
         </div> : <p>No subscription</p>}
       </div>
     </SheetModal>

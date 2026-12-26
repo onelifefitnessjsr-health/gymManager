@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Menu, MessageCircle, UserRound, X } from "lucide-react";
+// ArrowUpRight hidden with the Registration link below (kept for future use).
+import { /* ArrowUpRight, */ Menu, MessageCircle, UserRound, X } from "lucide-react";
 import SiteBrand from "@/components/public-site/SiteBrand";
 
 import { whatsapp } from "../utils/membership";
@@ -45,12 +46,14 @@ export default function Navbar({ onLogin }) {
         </nav>
         <div className="life-actions">
           <Link className="life-login staff-login" to="/dashboardpanel" aria-label="Trainer Login">
-            <UserRound size={18}/><span>Trainer Login</span>
+            <UserRound size={18} /><span>Trainer Login</span>
           </Link>
           {onLogin && <button className="life-login" aria-label="Member login" onClick={() => { setMenu(false); onLogin(); }}>
             <UserRound size={18} /><span>Login</span>
           </button>}
-          <a className="life-btn" href="#contact">Join now <ArrowUpRight size={19} /></a>
+          {/* Public registration button hidden per client request (kept for future use).
+          <Link className="life-btn" to="/user-register">Registration <ArrowUpRight size={19} /></Link>
+          */}
           <button className="life-menu" aria-expanded={menu} aria-controls="site-links" aria-label={menu ? "Close menu" : "Open menu"} onClick={() => setMenu(!menu)}>
             {menu ? <X /> : <Menu />}
           </button>

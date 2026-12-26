@@ -43,7 +43,7 @@ export default function MemberDetailsFields({
       {field('name', 'Full name', { required: true, maxLength: 120, autoComplete: 'name' })}
       {field('gender', 'Gender', {
         required: true,
-        options: ['Male', 'Female', 'Other', 'Prefer not to say'].map(value => [value, value]),
+        options: ['Male', 'Female', 'Couple', 'Other', 'Prefer not to say'].map(value => [value, value]),
       })}
       {field(phoneField, 'Mobile number', {
         type: 'tel', inputMode: 'numeric', maxLength: 10, pattern: '[0-9]{10}', autoComplete: 'tel-national',

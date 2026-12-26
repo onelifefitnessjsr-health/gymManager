@@ -32,7 +32,7 @@ test("approval and payment include safe membership details and no sign-in creden
     await payment();
     assert.equal(messages.length, 2);
     for (const message of messages) {
-        assert.match(message.from, /One Life Gym.*sender@example\.invalid/);
+        assert.match(message.from, /1 Life Fitness.*sender@example\.invalid/);
         assert.deepEqual([message.to].flat(), [email]);
         assert.match(message.html, /&lt;Test&gt;/);
         assert.doesNotMatch(message.html, /<Test>|password|user-login|undefined/i);

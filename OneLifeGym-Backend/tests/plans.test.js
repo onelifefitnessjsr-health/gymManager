@@ -71,6 +71,7 @@ test('payment dates and finance ranges use the same gym day', () => {
 
 test('member details validate required fields, optional inputs, and length limits', () => {
   const details = { name: 'Sample', gender: 'Prefer not to say', address: 'Example address' };
+  assert.equal(memberDetails({ ...details, gender: 'Couple' }, { required: true }).gender, 'Couple');
   assert.deepEqual(memberDetails({ ...details, email: '', phone_number: '', dob: '', gym_time: '' }, { required: true }),
     { ...details, email: '', phone_number: '', dob: null, gym_time: '' });
   for (const bad of [
@@ -86,13 +87,13 @@ test('member counts use completed years, stored time preferences and missing val
     { name: 'Today', dob: parseDay('2000-12-31'), gender: 'Female', gym_time: 'morning', age: 21 },
     { name: 'Tomorrow', dob: parseDay('2000-01-01'), gender: 'Male', gym_time: 'evening' },
     { dob: parseDay('2000-12-30'), gender: 'Female', gym_time: 'afternoon' },
-    { age: 30, gender: 'Other' }, { gender: 'Prefer not to say' }, {}
+    { age: 30, gender: 'Other' }, { gender: 'Prefer not to say' }, { gender: 'Couple' }, {}
   ], parseDay('2026-12-31'));
   assert.deepEqual(stats, {
-    total: 6,
-    gender: { Female: 2, Male: 1, Other: 1, 'Prefer not to say': 1, unknown: 1 },
-    gymTime: { morning: 1, afternoon: 1, evening: 1, unknown: 3 },
-    ages: { 26: 3, 30: 1, unknown: 2 }
+    total: 7,
+    gender: { Female: 2, Male: 1, Other: 1, 'Prefer not to say': 1, Couple: 1, unknown: 1 },
+    gymTime: { morning: 1, afternoon: 1, evening: 1, unknown: 4 },
+    ages: { 26: 3, 30: 1, unknown: 3 }
   });
   assert.deepEqual(birthdayMembers.map(item => item.daysUntil), [0, 1]);
   const before = await memberOverview([{ dob: parseDay('2000-12-31') }], parseDay('2026-12-30'));
@@ -243,21 +244,19 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   const publicPlans = (await get('','/plans/public')).plans;
   assert.equal(publicPlans.length,1);
   assert.equal(publicPlans[0].updatedAt, undefined);
-  const managerPlans = (await get(manager,'/plans')).plans;
-  assert.equal(managerPlans.length,2);
-  assert.equal(managerPlans[0].updatedAt, undefined);
+  await get(manager,'/plans',403);
   assert.equal((await get(other,'/plans')).plans.length,0);
   await put(other,'/plans/' + id,{ version:1,status:'paused' },404);
   const imported = await User.create({ name: 'Imported sample', gym_id: owner._id, serial_no: '01506', is_approved: true });
   const personal = { gender: 'Prefer not to say', address: 'Example address' };
   const details = { ...personal, name:'Example', serial_no:'01', phone_number:'9000000001', planId:id, version:1, paymentMethod:'cash' };
   await post(other,'/member/add',details,409);
-  await post(manager,'/member/add',{...details, end_date:'2028-01-01'},403);
+  await post(manager,'/member/add',details,403);
   assert.equal(await User.countDocuments(),1);
-  await post(manager,'/member/add',{...details, paymentMethod:'cheque'},400);
-  const created = await post(manager,'/member/add',details,201);
+  await post(admin,'/member/add',{...details, paymentMethod:'cheque'},400);
+  const created = await post(admin,'/member/add',details,201);
   assert.deepEqual(created,{success:true});
-  await post(manager,'/member/add',details,409);
+  await post(admin,'/member/add',details,409);
   const member = await User.findOne({name:'Example'});
   assert.equal(member.serial_no,'1507');
   assert.equal(member.dob,undefined);
@@ -312,7 +311,7 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   for (const path of ['/member/get-members','/member/get-birthdays','/member/search','/member/'+member.id,
     '/member/'+member.id+'/subscriptions','/finance/data']) await get(manager,path,403);
   await get(other,'/member/'+member.id,404);
-  await put(manager,'/member/'+member.id,{name:'Changed'},404);
+  await put(manager,'/member/'+member.id,{name:'Changed'},403);
   await put(manager,'/member/subscription/'+sub.id,{},403);
   await call(manager,'DELETE','/member/subscription/'+sub.id,undefined,403);
   await post(manager,'/member/'+member.id+'/subscription',details,403);
@@ -325,7 +324,8 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   await post('','/auth/user-register',{...reg,planId:hidden.id},409);
   await post('','/auth/user-register',reg,201);
   assert.equal(await Subscription.countDocuments(),1);
-  const pending = (await get(manager,'/admin/pending-user-approvals')).data[0];
+  await get(manager,'/admin/pending-user-approvals',403);
+  const pending = (await get(admin,'/admin/pending-user-approvals')).data[0];
   await t.test('only approved members of this gym contribute to the admin overview', async () => {
     const url = '/member/get-birthdays';
     await get('', url, 401);
@@ -353,9 +353,10 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   assert.equal(pending.serial_no, undefined);
   const path = '/admin/approve-user/'+pending._id;
   await post(manager,'/admin/reject-user/'+pending._id,{},403);
-  await put(manager,'/member/'+pending._id,{address:'Changed',is_approved:true,gym_id:'ignored',whatsappConsent:'no'});
-  const updated = (await get(manager,'/admin/pending-user-approvals')).data[0];
-  await put(manager,'/member/'+pending._id,{address:'Stale',expectedUpdate:pending.updatedAt},404);
+  await put(manager,'/member/'+pending._id,{address:'Changed'},403);
+  await put(admin,'/member/'+pending._id,{address:'Changed',is_approved:true,gym_id:'ignored',whatsappConsent:'yes',pendingOnly:'true'});
+  const updated = (await get(admin,'/admin/pending-user-approvals')).data[0];
+  await put(admin,'/member/'+pending._id,{address:'Stale',expectedUpdate:pending.updatedAt,pendingOnly:'true'},404);
   assert.equal(updated.address,'Changed');
   assert.equal(updated.whatsappOptIn,true);
   assert.equal(updated.is_approved,false);
@@ -363,18 +364,19 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   const editedPlan = (await get(admin, '/plans')).plans.find(plan => plan._id === id);
   assert.ok(editedPlan.updatedAt > catalog.find(plan => plan._id === hidden.id).updatedAt);
   await put(admin,'/plans/'+id,{version:1,status:'paused'},409);
-  await post(manager,path,{...reg,updatedAt:updated.updatedAt},409);
+  await post(manager,path,{...reg,updatedAt:updated.updatedAt},403);
   const approve = {planId:id,version:2,updatedAt:updated.updatedAt,paymentMethod:'upi'};
-  await post(manager,path,{...approve,paymentMethod:undefined},400);
+  await post(admin,path,{...approve,paymentMethod:undefined},400);
   const concurrent = async () => {
     const response = await fetch('http://127.0.0.1:' + server.address().port + path, {
-      method: 'POST', headers: { cookie: manager, 'Content-Type': 'application/json' }, body: JSON.stringify(approve)
+      method: 'POST', headers: { cookie: admin, 'Content-Type': 'application/json' }, body: JSON.stringify(approve)
     });
     return response.status;
   };
   await get('', '/admin/pending-events', 401);
+  await get(manager, '/admin/pending-events', 403);
   const stream = await fetch('http://127.0.0.1:' + server.address().port + '/admin/pending-events', {
-    headers: { cookie: manager }, signal: AbortSignal.timeout(5000)
+    headers: { cookie: admin }, signal: AbortSignal.timeout(5000)
   });
   const reader = stream.body.pipeThrough(new TextDecoderStream()).getReader();
   try {
@@ -385,7 +387,7 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
       await post(other, path, approve, 409);
       assert.equal(messages.length, 0);
       assert.deepEqual((await Promise.all([concurrent(), concurrent()])).sort(), [200,409]);
-      await post(manager, path, approve, 409);
+      await post(admin, path, approve, 409);
       assert.equal(messages.length, 2);
       for (const message of messages) assert.deepEqual([message.to].flat(), [reg.email]);
       assert.match(messages[0].subject, /Approved/);
@@ -396,9 +398,9 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   } finally {
     await reader.cancel();
   }
-  await post(manager,path,approve,409);
-  assert.equal((await get(manager,'/admin/pending-user-approvals')).data.length,0);
-  await put(manager,'/member/'+pending._id,{name:'Again'},404);
+  await post(admin,path,approve,409);
+  assert.equal((await get(admin,'/admin/pending-user-approvals')).data.length,0);
+  await put(manager,'/member/'+pending._id,{name:'Again'},403);
   assert.equal(await Finance.countDocuments(),2);
   assert.equal((await Subscription.findById(sub.id)).amount,1500);
   assert.equal((await User.findById(pending._id)).serial_no, '1508');
@@ -436,7 +438,7 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   const historyUrl = '/member/' + member.id + '/subscriptions';
   const renewUrl = '/member/' + member.id + '/subscription';
   assert.equal((await get(admin, historyUrl)).renewalStart, null);
-  const renew = {planId:id,version:5,start_date:dateLabel(today()),amount:1,paymentMethod:'debit_card'};
+  const renew = {planId:id,version:5,start_date:dateLabel(today()),amount:1,paymentMethod:'card'};
   await post(admin, renewUrl, { ...renew, startMode: 'afterCurrent' }, 409);
   const added = await post(admin,'/member/'+member.id+'/subscription',renew,201);
   assert.equal(added.subscription.amount,2000);
@@ -619,19 +621,20 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   });
   assert.ok(report.tableData.some(record => record.memberRollNo === '1507' && record.method === 'cash'));
   await post('','/auth/user-register',{...personal, name:'No selection', aadhar:'5555'},201);
-  const offline = (await get(manager,'/admin/pending-user-approvals')).data[0];
+  const offline = (await get(admin,'/admin/pending-user-approvals')).data[0];
   assert.equal(offline.phone_number, undefined);
   assert.equal((await User.findById(offline._id)).aadhar_number, undefined);
-  const decision = {updatedAt:offline.updatedAt,planId:id,version:5,paymentMethod:'bank_transfer',registrationFee:500,
+  const decision = {updatedAt:offline.updatedAt,planId:id,version:5,paymentMethod:'google_pay',registrationFee:500,
     discount:125.25,transactionDate:'2004-02-29'};
   await post(manager,'/admin/approve-user/'+offline._id,decision,403);
+  await post(admin,'/admin/approve-user/'+offline._id,{...decision,paymentMethod:'bank_transfer'},400);
   await post(admin,'/admin/approve-user/'+offline._id,{...decision,transactionDate:dateLabel(new Date(+today()+DAY))},400);
   await post(admin,'/admin/approve-user/'+offline._id,decision);
   const enrolled = await User.findById(offline._id);
   assert.equal(enrolled.serial_no, '1509');
   const receipt = await Finance.findOne({user:offline._id});
   assert.equal(receipt.amount, 2374.75);
-  assert.equal(receipt.method, 'bank_transfer');
+  assert.equal(receipt.method, 'google_pay');
   assert.equal(await Finance.countDocuments({subscription:receipt.subscription}),1);
   assert.equal((await Invoice.findById(receipt.subscription)).total, receipt.amount);
   await t.test('subscription history reports the paid total and recorded purchase date for the owning gym', async () => {
@@ -641,7 +644,7 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
     assert.equal(entry.discount, 125.25);
     assert.equal(entry.registrationFee, 500);
     assert.equal(entry.totalAmount, receipt.amount);
-    assert.deepEqual(entry.payment, { method: 'bank_transfer', date: '2004-02-28T18:30:00.000Z' });
+    assert.deepEqual(entry.payment, { method: 'google_pay', date: '2004-02-28T18:30:00.000Z' });
     assert.equal(entry.start_date.slice(0, 10), dateLabel(today()));
     await get(manager, history, 403);
     assert.deepEqual((await get(other, history)).subscriptions, []);
@@ -666,9 +669,9 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   // Simulate the import raising the largest issued number after first-run initialization.
   await User.updateOne({_id: imported._id}, {$set:{serial_no:'02000'}});
   await syncMemberNumbers(String(owner._id));
-  const newMember = { ...personal, planId:id, version:5, paymentMethod:'credit_card' };
+  const newMember = { ...personal, planId:id, version:5, paymentMethod:'phonepe' };
   await Promise.all([
-    post(manager,'/member/add',{...newMember,name:'Concurrent one'},201),
+    post(admin,'/member/add',{...newMember,name:'Concurrent one'},201),
     post(admin,'/member/add',{...newMember,name:'Concurrent two'},201),
   ]);
   const assignedIds = await User.find({name:/^Concurrent/}).distinct('serial_no');
@@ -695,15 +698,15 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   const beforeUpload = await counts();
   const firstEnrollment = { ...newMember, name: 'Upload recovery', phone_number: '9000000010' };
   const noStorage = t.mock.method(cloudinary, 'config', () => ({}));
-  const unavailable = await post(manager, '/member/add', multipart(firstEnrollment, syntheticPhoto), 503);
+  const unavailable = await post(admin, '/member/add', multipart(firstEnrollment, syntheticPhoto), 503);
   assert.equal(unavailable.field, 'image');
   assert.match(unavailable.message, /photo storage is not configured.*Remove the photo/i);
   await post('', '/auth/user-register', multipart({ ...personal, name: 'Offline photo request' }, syntheticPhoto), 503);
-  await post(manager, '/member/add', multipart({ ...firstEnrollment, paymentMethod: '' }, syntheticPhoto), 400);
+  await post(admin, '/member/add', multipart({ ...firstEnrollment, paymentMethod: '' }, syntheticPhoto), 400);
   assert.deepEqual(await counts(), beforeUpload);
-  await post(manager, '/member/add', firstEnrollment, 201);
+  await post(admin, '/member/add', firstEnrollment, 201);
   assert.deepEqual(await counts(), beforeUpload.map(n => n + 1));
-  const duplicate = await post(manager, '/member/add', multipart(firstEnrollment, syntheticPhoto), 409);
+  const duplicate = await post(admin, '/member/add', multipart(firstEnrollment, syntheticPhoto), 409);
   assert.match(duplicate.message, /mobile number is already registered/i);
   noStorage.mock.restore();
 
@@ -729,7 +732,7 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
     write(_chunk, _encoding, next) { next(); },
     final(next) { done({ http_code: 401, message: 'Internal provider detail' }); next(); },
   }));
-  const providerError = await post(manager, '/member/add', multipart({ ...newMember, name: 'Rejected photo' }, syntheticPhoto), 503);
+  const providerError = await post(admin, '/member/add', multipart({ ...newMember, name: 'Rejected photo' }, syntheticPhoto), 503);
   assert.match(providerError.message, /storage rejected its credentials/i);
   assert.doesNotMatch(providerError.message, /Internal provider detail/);
   assert.deepEqual(await counts(), staged);
@@ -746,10 +749,10 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
     },
   }));
   await post('', '/auth/user-register', multipart({ ...personal, name: 'Photo request' }, syntheticPhoto), 201);
-  await post(manager, '/member/add', multipart({ ...newMember, name: 'Photo walk-in' }, syntheticPhoto), 201);
+  await post(admin, '/member/add', multipart({ ...newMember, name: 'Photo walk-in' }, syntheticPhoto), 201);
   await post('', '/auth/user-register', multipart({ ...personal, name: 'Invalid file' },
     new Blob(['text'], { type: 'text/plain' })), 400);
-  await post(manager, '/member/add', multipart({ ...newMember, name: 'Oversize file' },
+  await post(admin, '/member/add', multipart({ ...newMember, name: 'Oversize file' },
     new Blob([new Uint8Array(3 * 1024 * 1024 + 1)], { type: 'image/png' })), 413);
   assert.equal(await User.countDocuments({ image: 'https://example.invalid/test-photo.png' }), 2);
   assert.equal(photos.length, 2);
@@ -768,7 +771,8 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
       user: person._id, gym_id, planId: id, plan: 'Sample', start_date: new Date(+now - DAY * 30),
       end_date: new Date(+now - DAY * (index === 101 ? 1 : 2)), amount: 1234, discount: 300
     })));
-    const { members } = await get(manager, recent + '?limit=500&offset=80&search=other');
+    await get(manager, recent, 403);
+    const { members } = await get(admin, recent + '?limit=500&offset=80&search=other');
     assert.deepEqual(members.map(m => m.name), people.slice(95, 101).reverse().map(m => m.name));
     assert.deepEqual((await get(other, recent)).members, []);
     for (const row of members) {

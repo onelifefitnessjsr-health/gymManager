@@ -7,6 +7,7 @@ import toast from 'react-hot-toast';
 import { getExpenses, saveExpense } from '@/api/expenses';
 import { summaryKey } from '@/api/finance';
 import EarningsSummary from '@/components/finance/EarningsSummary';
+import FinancialBreakdownChart from '@/components/finance/FinancialBreakdownChart';
 import ExpenseDialog from './components/ExpenseDialog';
 import ExpenseList from './components/ExpenseList';
 import ExpenseMonthPicker from './components/ExpenseMonthPicker';
@@ -70,6 +71,7 @@ export default function Expenses() {
           <p role="alert">Could not load expenses. <button className="underline" onClick={() => query.refetch()}>Retry</button></p> :
           <>
             <EarningsSummary data={query.data} variant="plain"/>
+            <FinancialBreakdownChart data={query.data} variant="plain"/>
             <ExpenseList data={query.data} edit={edit} page={page} setPage={setPage}/>
           </>}
         {entry && <ExpenseDialog entry={entry} today={today} save={save} close={() => setEntry(null)}/>}

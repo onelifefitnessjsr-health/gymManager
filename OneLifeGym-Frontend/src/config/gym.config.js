@@ -1,6 +1,6 @@
 const media = "/one-life/";
-const name = "One Life Gym";
-const shortName = "One Life";
+const name = "1 Life Fitness";
+const shortName = "1 Life";
 const mapQuery = "1+Life+Fitness+Swarn+Swaroop+Tower+Kalimati+Road+Sakchi+Jamshedpur+831001";
 
 const gymConfig = {

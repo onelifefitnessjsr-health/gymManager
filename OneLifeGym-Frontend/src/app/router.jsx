@@ -1,4 +1,4 @@
-import { lazy, Suspense } from "react";
+import { lazy } from "react";
 import { Routes, Route, Navigate } from "react-router-dom";
 import { memberPortalEnabled } from "@/config/member.config";
 
@@ -22,7 +22,8 @@ import AdminForgotPasswordOtp from "@/pages/AdminForgotPasswordOtp/AdminForgotPa
 import AdminResetPassword from "@/pages/AdminResetPassword/AdminResetPassword";
 
 // Auth – member
-const MemberRegister = lazy(() => import("@/pages/MemberRegister/MemberRegister"));
+// Public registration hidden per client request (page code kept for future use).
+// const MemberRegister = lazy(() => import("@/pages/MemberRegister/MemberRegister"));
 import MemberForgotPassword from "@/pages/MemberForgotPassword/MemberForgotPassword";
 import MemberForgotPasswordOtp from "@/pages/MemberForgotPasswordOtp/MemberForgotPasswordOtp";
 import MemberResetPassword from "@/pages/MemberResetPassword/MemberResetPassword";
@@ -35,15 +36,12 @@ const Expenses = lazy(() => import("@/pages/Expenses/Expenses"));
 const Invoices = lazy(() => import("@/pages/Invoices/Invoices"));
 const Analytics = lazy(() => import("@/pages/Analytics/Analytics"));
 const Birthdays = lazy(() => import("@/pages/Birthdays/Birthdays"));
-const ApprovalRequests = lazy(() => import("@/pages/ApprovalRequests/ApprovalRequests"));
+// Approval Requests hidden per client request (page code kept for future use).
+// const ApprovalRequests = lazy(() => import("@/pages/ApprovalRequests/ApprovalRequests"));
 
 // Member area
 const MemberDashboard = lazy(() => import("@/pages/MemberDashboard/MemberDashboard"));
 const MemberSubscriptions = lazy(() => import("@/pages/MemberSubscriptions/MemberSubscriptions"));
-
-// Lazy-loaded (large exercise catalog)
-const WorkoutGuideIndex = lazy(() => import("@/pages/WorkoutGuideIndex/WorkoutGuideIndex"));
-const WorkoutGuideDetail = lazy(() => import("@/pages/WorkoutGuideDetail/WorkoutGuideDetail"));
 
 export default function AppRoutes() {
   return (
@@ -54,9 +52,6 @@ export default function AppRoutes() {
         <Route key={page} path={"/" + page} element={<Home key={page} />} />
       ))}
       <Route path="/terms-and-conditions" element={<TermsAndConditions />} />
-      <Route path="/workout-guide" element={<Suspense fallback={null}><WorkoutGuideIndex /></Suspense>} />
-      <Route path="/workout-guide/demo" element={<Navigate to="/workout-guide/bench-press" replace />} />
-      <Route path="/workout-guide/:slug" element={<Suspense fallback={null}><WorkoutGuideDetail /></Suspense>} />
 
       {/* Admin auth */}
       <Route path="/dashboardpanel" element={<AdminLogin />} />
@@ -70,7 +65,9 @@ export default function AppRoutes() {
       <Route path="/reset-password" element={<AdminResetPassword />} />
 
       {/* Member auth */}
+      {/* Public registration route hidden per client request (page code kept for future use).
       <Route path="/user-register" element={<MemberRegister />} />
+      */}
       {memberPortalEnabled && <>
         <Route path="/user-login" element={<Home openLoginOnLoad />} />
         <Route path="/user-forgot-password" element={<MemberForgotPassword />} />
@@ -96,13 +93,14 @@ export default function AppRoutes() {
         <Route path="invoices" element={<Invoices />} />
         <Route path="finance" element={<Analytics />} />
         <Route path="birthdays" element={<Birthdays />} />
+        {/* Approval Requests hidden per client request (page code kept for future use).
         <Route path="approval-requests" element={<ApprovalRequests />} />
+        */}
       </Route>
 
       <Route path="/manager" element={<AdminRoute role="manager"><AdminLayout /></AdminRoute>}>
         <Route index element={<Navigate to="dashboard" replace />} />
         <Route path="dashboard" element={<Dashboard />} />
-        <Route path="approval-requests" element={<ApprovalRequests />} />
       </Route>
 
       {/* Member area */}

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Maximize2, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import gym from "@/config/gym.config";
 
 const photos = gym.gallery;
@@ -22,9 +22,9 @@ export default function Gallery() {
         </button>
       </div>
       <div className="life-gallery grid-flow-dense">
-        {photos.slice(0, expanded ? photos.length : 5).map(({ src, caption }, i) => (
+        {photos.slice(0, expanded ? photos.length : 6).map(({ src, caption }, i) => (
           <button key={src} onClick={() => { setCurrent(i); dialog.current.showModal(); }}>
-            <img src={src} alt="" loading="lazy" /><span>{caption} <Maximize2 size={17} /></span>
+            <img src={src} alt="" loading="lazy" /><span>{caption}</span>
           </button>
         ))}
       </div>

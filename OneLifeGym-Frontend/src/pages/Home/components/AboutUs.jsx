@@ -1,30 +1,34 @@
-import { useState } from "react";
-import { ArrowUpRight, Check, Minus, Plus } from "lucide-react";
+import { ArrowUpRight, Check } from "lucide-react";
 import gym from "@/config/gym.config";
 
+const aboutLead = "One life. One body. First-time lifters and experienced athletes, training side by side in Sakchi.";
+
 export default function AboutUs() {
-  const [step, setStep] = useState(0);
   return (
-    <section className="life-wrap life-section life-split" id="about">
-      <div className="life-photo" data-scale="">
+    <section className="life-wrap life-section life-split life-about" id="about">
+      <div className="life-photo" data-slide="">
         <img src={gym.gallery[0].src} alt={gym.gallery[0].caption} loading="lazy" />
         <a className="life-tour" href="#gallery">See the gym floor <ArrowUpRight /></a>
       </div>
       <div>
         <p className="life-kicker">{gym.name}</p>
         <h2>The change <br /><em>you desire.</em></h2>
-        <p className="life-copy" data-reveal="">{gym.story.split(" ").map((word, i) => <span key={i}>{word} </span>)}</p>
-        <div className="life-steps">
-          {gym.coaching.map(([title, text], i) => (
-            <div key={title}>
-              <button aria-expanded={step === i} onClick={() => setStep(step === i ? -1 : i)}>
-                {title}{step === i ? <Minus /> : <Plus />}
-              </button>
-              {step === i && <p>{text}</p>}
-            </div>
+        <p className="life-copy life-about-lead" data-reveal="">
+          {aboutLead.split(" ").map((word, i) => <span key={i}>{word} </span>)}
+        </p>
+        <ol className="life-pillars" aria-label="How coaching starts">
+          {gym.coaching.map(([title], i) => (
+            <li key={title}>
+              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+              <strong>{title}</strong>
+            </li>
           ))}
-        </div>
-        <ul className="life-benefits">{gym.facilities.map(item => <li key={item}><Check size={16} />{item}</li>)}</ul>
+        </ol>
+        <ul className="life-benefits" aria-label="Facilities">
+          {gym.facilities.map(item => (
+            <li key={item}><Check size={14} aria-hidden="true" />{item}</li>
+          ))}
+        </ul>
       </div>
     </section>
   );

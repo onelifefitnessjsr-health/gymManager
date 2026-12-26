@@ -31,8 +31,7 @@ export async function ensureAvailable(member, terms, exclude) {
 }
 
 export async function prepareAssignment(gymId, input, role, firstMembership) {
-  check(role === 'admin' || (role === 'manager' && firstMembership),
-    'Only admins can renew memberships.', 403);
+  check(role === 'admin', 'Only admins can manage memberships.', 403);
   const plan = await activePlan(gymId, input);
   return {
     terms: subscriptionTerms(plan, input, role),

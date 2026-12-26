@@ -13,7 +13,7 @@ export default function RecentMembers({ query, onSelectMember, onShowAll }) {
   const visible = members.slice(0, VISIBLE);
 
   return (
-    <div className="dashboard-panel dashboard-recent rounded-b-2xl p-4 sm:p-6">
+    <div className="dashboard-panel dashboard-recent rounded-b-2xl px-3 py-4 sm:p-6">
       <div className="w-full overflow-x-auto">
         {isLoading ? (
           <RecentMembersSkeleton />

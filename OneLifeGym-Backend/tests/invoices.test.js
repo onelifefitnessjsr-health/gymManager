@@ -24,6 +24,18 @@ test('receipt grows for long names, Hindi plans, discounts and fees without addi
   assert.equal(pdf.toString('latin1').match(/\/Type \/Page\b/g).length, 1);
 });
 
+test('receipt uses the new brand when the seller snapshot has the old name', async () => {
+  const now = new Date();
+  const seller = { name: 'One Life Gym', address: gym.address, phone: gym.phone, website: gym.websiteUrl };
+  const pdf = await invoicePdf({
+    seller, member: 'Sample Member', serial: '00000', plan: 'Monthly Membership', method: 'upi',
+    issued: now, paid: now, start: now, end: now, price: 1500, fee: 0, discount: 0,
+    total: 1500, number: 'OLG/26-27/000000',
+  });
+  assert.match(pdf.toString('latin1'), /\(1 Life Fitness\)/);
+  assert.equal(seller.name, 'One Life Gym');
+});
+
 test('invoice series rolls over at midnight on April 1 in India', () => {
   assert.equal(fiscalYear(new Date('2026-03-31T18:29:59Z')), '25-26');
   assert.equal(fiscalYear(new Date('2026-03-31T18:30:00Z')), '26-27');

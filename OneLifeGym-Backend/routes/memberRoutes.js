@@ -6,10 +6,10 @@ import { getBirthdaysThisMonth } from '../controllers/birthdayController.js';
 
 const router = express.Router();
 
-// Add new member
-router.post('/add', authenticate, requireManagerOrAdmin, memberPhoto(3), memberController.addMember);
+// Add new member (Admin only)
+router.post('/add', authenticate, requireAdmin, memberPhoto(3), memberController.addMember);
 router.get('/get-members', authenticate, requireAdmin, memberController.getMembers);
-router.get('/recent', authenticate, requireManagerOrAdmin, memberController.recentMembers);
+router.get('/recent', authenticate, requireAdmin, memberController.recentMembers);
 router.get('/expired', authenticate, requireManagerOrAdmin, memberController.expiredSubscriptions);
 router.post('/expiring-soon', authenticate, requireManagerOrAdmin, memberController.expiringSoon);
 
@@ -20,7 +20,7 @@ router.get('/search', authenticate, requireAdmin, memberController.searchMembers
 router.get('/get-birthdays', authenticate, requireAdmin, getBirthdaysThisMonth);
 
 router.get('/:id', authenticate, requireAdmin, memberController.getMemberById);
-router.put('/:id', authenticate, requireManagerOrAdmin, memberPhoto(3), memberController.updateMember);
+router.put('/:id', authenticate, requireAdmin, memberPhoto(3), memberController.updateMember);
 
 // Subscription routes
 router.post('/:userId/subscription', authenticate, requireAdmin, memberController.addSubscription);

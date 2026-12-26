@@ -49,7 +49,7 @@ export default function MembersResults({ query, waiting, statusFilter, searchQue
     <>
       <MembersList members={members} onSelect={onSelect} />
       {isSearch && (
-        <div className="mt-4 text-center">
+        <div className="mt-4 hidden text-center md:block">
           <p className="text-sm text-gray-600">
             Found {totalMembers} member{totalMembers !== 1 ? 's' : ''} for "{searchQuery}"
           </p>

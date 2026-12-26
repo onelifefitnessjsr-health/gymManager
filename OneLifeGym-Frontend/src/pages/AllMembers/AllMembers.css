@@ -23,3 +23,132 @@
 .members-cards > button + button { border-top: 1px solid var(--edge); }
 .members-cards > button:is(:hover, :focus-visible, :active) { background: var(--color-gray-50); }
 .members-cards > button:focus-visible { outline-offset: -2px; }
+
+@media (width < 48rem) {
+  .members-header { margin-bottom: .75rem; }
+
+  .members-header .staff-page-title {
+    font-size: clamp(1.5rem, 6.5vw, 1.75rem);
+    line-height: 1.2;
+  }
+
+  .members-count {
+    gap: .25rem;
+    padding: 0;
+    background: none;
+    font-size: .8125rem;
+  }
+
+  .members-count strong { font-size: .875rem; }
+  .members-toolbar { margin-bottom: .75rem; }
+
+  .members-filter-actions {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  .members-filter-actions .staff-page-control {
+    min-height: 2.75rem;
+    padding-inline: .625rem;
+    font-size: .875rem;
+  }
+
+  .members-search .members-search-input {
+    min-height: 2.75rem;
+    padding-inline: 2.75rem;
+    font-size: 1rem;
+  }
+
+  .members-search :is(.members-search-submit, .members-search-clear) {
+    position: absolute;
+    inset-block: 0;
+    display: grid;
+    width: 2.75rem;
+    min-height: 2.75rem;
+    place-items: center;
+    padding: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--muted);
+  }
+
+  .members-search-submit { inset-inline-start: 0; }
+  .members-search-clear { inset-inline-end: 0; }
+  .members-search .members-search-submit:disabled { opacity: 1; }
+  .members-search :is(.members-search-submit, .members-search-clear):focus-visible { outline-offset: -3px; }
+
+  .members-cards > button {
+    display: grid;
+    grid-template-columns: 2.375rem auto minmax(0, 1fr) auto;
+    align-content: center;
+    align-items: start;
+    min-height: 4rem;
+    gap: .125rem .625rem;
+    padding: .625rem .125rem;
+  }
+
+  .members-cards .member-card-avatar {
+    grid-area: 1 / 1 / span 2;
+    align-self: center;
+    width: 2.375rem;
+    height: 2.375rem;
+  }
+
+  .members-cards .member-card-avatar span { font-size: .75rem; }
+
+  .members-cards :is(.member-card-details, .member-card-identity) { display: contents; }
+
+  .members-cards .member-card-name {
+    display: -webkit-box;
+    grid-area: 1 / 2 / 2 / 4;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    font-size: .9375rem;
+    line-height: 1.25rem;
+    white-space: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .members-cards .member-card-id {
+    grid-area: 2 / 2;
+    align-self: baseline;
+    font-size: .75rem;
+    line-height: 1rem;
+  }
+  .members-cards .member-card-id::after { content: ' ·'; }
+
+  .members-cards .member-card-plan {
+    grid-area: 2 / 2 / 3 / -1;
+    align-self: baseline;
+    margin: 0;
+    overflow: hidden;
+    font-size: .8125rem;
+    line-height: 1rem;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .members-cards > button:has(.member-card-id) .member-card-plan { grid-column-start: 3; }
+  .members-cards .member-card-plan span { font-size: inherit; }
+
+  .members-cards .member-card-status-column { grid-area: 1 / 4; padding-top: .125rem; }
+
+  .members-cards .member-card-status {
+    display: block;
+    max-width: 6rem;
+    color: var(--muted);
+    font-size: .8125rem;
+    font-weight: 600;
+    line-height: 1rem;
+    white-space: normal;
+  }
+
+  .members-pagination { gap: .5rem; }
+
+  .members-page-controls button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding-inline: .625rem;
+    border-radius: .625rem;
+  }
+}

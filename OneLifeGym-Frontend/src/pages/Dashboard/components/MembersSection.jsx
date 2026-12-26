@@ -17,15 +17,17 @@ export default function MembersSection() {
 
   return (
     <>
-      <MembersToolbar
-        onAddMember={openAddMember}
-        onSearch={() => setDialog({ type: "search" })}
-      />
-      <RecentMembers
-        query={members}
-        onSelectMember={showMember}
-        onShowAll={() => navigate("/admin/members")}
-      />
+      <section aria-label="Members" className="max-sm:-mx-1">
+        <MembersToolbar
+          onAddMember={openAddMember}
+          onSearch={() => setDialog({ type: "search" })}
+        />
+        <RecentMembers
+          query={members}
+          onSelectMember={showMember}
+          onShowAll={() => navigate("/admin/members")}
+        />
+      </section>
       {dialog?.type === "search" && <SearchMembersModal onClose={close} onSelectMember={showMember} />}
       <ShowMemberModal
         isOpen={dialog?.type === "details"}

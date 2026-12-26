@@ -13,18 +13,18 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 }
 .life-link svg { transition: transform .25s; }
 .life-link:hover svg { transform: translate(2px,-2px); }
-.life-header { position: fixed; inset: 0 0 auto; z-index: 80; border-bottom: 1px solid var(--line); background: linear-gradient(#060709a6,transparent); transition: background .3s; }
-.life-header.solid { background: #090a0bf2; backdrop-filter: blur(17px); }
-.life-dev-admin { display: flex; justify-content: center; gap: 24px; padding: 7px 12px; font-size: 14px; font-weight: 600; color: var(--gold); background: var(--ink); border-top: 1px solid var(--line); }
+.life-header { position: fixed; inset: 0 0 auto; z-index: 80; border-bottom: 1px solid rgb(255 255 255 / 6%); background: linear-gradient(rgb(7 8 10 / 72%), transparent); transition: background .3s, border-color .3s, backdrop-filter .3s; }
+.life-header.solid { background: rgb(7 8 10 / 76%); backdrop-filter: blur(22px) saturate(140%); border-bottom-color: var(--line); }
+.life-dev-admin { display: flex; justify-content: center; gap: 24px; padding: 7px 12px; font-size: 13px; font-weight: 600; color: var(--gold); background: var(--ink); border-top: 1px solid var(--line); }
 .life-dev-admin a:hover { text-decoration: underline; }
-.life-nav { height: clamp(78px, 6.8vw, 100px); justify-content: space-between; gap: 24px; transition: height .2s; }
-.solid .life-nav { height: 74px; }
-.life-nav nav { gap: clamp(18px, 2.45vw, 44px); }
-.life-nav nav a, .life-login { font-weight: 500; font-size: 15px; color: #eee; position: relative; }
-.life-nav nav a::after { content: ""; position: absolute; height: 2px; background: var(--gold); left: 0; right: 0; bottom: -9px; transform: scaleX(0); transition: transform .25s; }
+.life-nav { height: clamp(72px, 6vw, 84px); justify-content: space-between; gap: 24px; transition: height .2s; }
+.solid .life-nav { height: 68px; }
+.life-nav nav { gap: clamp(18px, 2.2vw, 36px); }
+.life-nav nav a, .life-login { font-weight: 500; font-size: 14px; letter-spacing: -.01em; color: #e4e7ec; position: relative; }
+.life-nav nav a::after { content: ""; position: absolute; height: 1.5px; background: var(--gold); left: 0; right: 0; bottom: -6px; transform: scaleX(0); transform-origin: left; transition: transform .25s cubic-bezier(.22,1,.36,1); }
 .life-nav nav a[aria-current]::after, .life-nav nav a:hover::after { transform: scaleX(1); }
 .life-nav nav a[aria-current], .life-nav nav a:hover, .life-login:hover, .life-footlinks > :hover, .life-credits a:hover { color: var(--gold); }
-.life-actions { gap: clamp(16px, 2.2vw, 36px); }
+.life-actions { gap: clamp(14px, 1.8vw, 28px); }
 .life-login { gap: 8px; }
 .staff-login { white-space: nowrap; }
 @media (min-width: 1024px) and (max-width: 1220px) {
@@ -32,97 +32,144 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-nav nav#site-links { gap: 14px; }
   .life-nav .life-actions { gap: 12px; }
 }
-.life-nav .life-btn { white-space: nowrap; flex-shrink: 0; min-height: 45px; padding-inline: 22px; gap: 13px; }
+.life-nav .life-btn { white-space: nowrap; flex-shrink: 0; min-height: 40px; padding-inline: 20px; gap: 8px; font-size: 13.5px; }
 .life-menu { display: none; }
-.life-hero { position: relative; isolation: isolate; background: #070809; }
+.life-hero {
+  position: relative; isolation: isolate;
+  background:
+    radial-gradient(ellipse 65% 55% at 15% 28%, rgb(255 206 22 / 4.5%), transparent 70%),
+    radial-gradient(ellipse 60% 50% at 85% 20%, rgb(148 163 184 / 5%), transparent 72%),
+    var(--ink);
+}
 .life-art, .life-art::after, .life-art::before { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
 .life-art { z-index: -1; }
 .life-art img {
   position: absolute; width: 79%; height: 100%; right: -12%; object-fit: cover;
-  filter: grayscale(1) contrast(1.13) brightness(1.35);
+  filter: grayscale(1) contrast(1.13) brightness(1.3);
   transform: scaleX(-1); animation: life-enter .65s ease-out;
 }
 .life-art .slide-1 { right: -14%; object-position: 55% 42%; }
 .life-art .slide-2 { right: -12%; transform: none; }
 .life-art::after { content: ""; background:
-  linear-gradient(90deg,#070809 0%,#070809 27%,rgb(7 8 9 / 95%) 42%,rgb(7 8 9 / 20%) 61%,transparent 77%),
-  linear-gradient(0deg,#070809 0%,#07080933 23%,transparent 60%,#070809a6 100%); }
-.life-art::before { content: ""; z-index: 1; opacity: .095; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23g)' opacity='.85' d='M0 0h160v160H0z'/%3E%3C/svg%3E"); }
+  linear-gradient(90deg,var(--ink) 0%,var(--ink) 27%,rgb(7 8 10 / 95%) 42%,rgb(7 8 10 / 22%) 61%,transparent 78%),
+  linear-gradient(0deg,var(--ink) 0%,rgb(7 8 10 / 25%) 24%,transparent 60%,rgb(7 8 10 / 68%) 100%); }
+.life-art::before { content: ""; z-index: 1; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23g)' opacity='.85' d='M0 0h160v160H0z'/%3E%3C/svg%3E"); }
 @keyframes life-enter { from { opacity: .3; } to { opacity: 1; } }
-.life-stage { min-height: max(690px, calc(100svh - 112px)); display: flex; flex-direction: column; padding-top: clamp(115px, 10vw, 165px); }
-.life-intro { margin-block: auto; padding-block: 42px; }
-.life-kicker { gap: 10px; width: fit-content; color: var(--gold); font-size: 12px; font-weight: 650; letter-spacing: .19em; text-transform: uppercase; margin-bottom: 24px; }
-.life-kicker::before { content: ""; width: 35px; height: 2px; background: currentColor; }
+.life-stage { min-height: max(640px, calc(100svh - 92px)); display: flex; flex-direction: column; padding-top: clamp(104px, 8.5vw, 138px); }
+.life-intro { margin-block: auto; padding-block: 36px; }
+.life-kicker { gap: 10px; width: fit-content; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 18px; }
+.life-kicker::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .8; }
 .life-intro .life-kicker::before { display: none; }
-.life-site h1, .life-site section h2 { font-family: var(--display); line-height: 1.04; text-transform: uppercase; letter-spacing: -.018em; font-weight: 400; }
-.life-site h1 { width: fit-content; font-size: clamp(70px, 8.1vw, 141px); transform: skew(-5deg); transform-origin: bottom left; margin-left: -.045em; line-height: 1.055; }
+.life-site h1, .life-site section h2 { font-family: var(--display); text-transform: uppercase; font-weight: 700; }
+.life-site h1 { width: fit-content; font-size: clamp(46px, 6.2vw, 96px); letter-spacing: -.045em; line-height: .96; }
 .life-site :is(h1, h2) em { font-style: normal; color: var(--gold); }
-.life-intro > p { color: #d0d0d0; font-size: clamp(17px, 1.38vw, 22px); max-width: 29em; line-height: 1.55; margin: 26px 0 32px; text-wrap: pretty; }
-.life-flex { gap: 30px; }
-.life-play { gap: 12px; font-weight: 550; }
+.life-intro > p { color: #b9bfc9; font-size: clamp(16px, 1.22vw, 19px); max-width: 28em; line-height: 1.6; margin: 22px 0 30px; text-wrap: pretty; }
+.life-flex { gap: 24px; }
+.life-play { gap: 12px; font-size: 14px; font-weight: 500; letter-spacing: -.005em; }
 .life-play span, .life-circle {
-  width: 44px; height: 44px; display: inline-grid; place-items: center;
-  border-radius: 50%; border: 1px solid #ffffff61; transition: .25s;
+  width: 40px; height: 40px; display: inline-grid; place-items: center;
+  border-radius: 50%; border: 1px solid var(--line-strong); transition: .25s;
 }
-.life-play span { width: 48px; height: 48px; padding-left: 2px; }
-.life-play:hover span, .life-circle:hover, .life-outline:hover { background: #fafafa; color: #111; border-color: white; }
-.life-circle svg { width: 19px; }
-.life-deck { justify-content: space-between; padding-block: 14px 36px; }
-.life-slides { gap: 10px; font-size: 13px; font-weight: 600; letter-spacing: .07em; font-variant-numeric: tabular-nums; }
-.life-slides span:first-of-type { margin-left: 16px; }
-.life-slides span:last-child { color: #a7a7a7; }
-.life-track { width: 100px; height: 2px; background: #ffffff42; }
-.life-track i { display: block; height: 100%; background: var(--gold); transition: width .35s; }
-.life-audio { font-size: 12px; font-weight: 550; text-transform: uppercase; gap: 10px; letter-spacing: .12em; min-height: 44px; }
+.life-play span { width: 44px; height: 44px; padding-left: 2px; }
+.life-play:hover span, .life-circle:hover, .life-outline:hover { background: #f4f6f9; color: var(--ink); border-color: #f4f6f9; }
+.life-circle svg { width: 17px; }
+.life-deck { justify-content: space-between; padding-block: 12px 32px; }
+.life-slides { gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
+.life-slides span:first-of-type { margin-left: 12px; }
+.life-slides span:last-child { color: var(--muted); }
+.life-track { width: 88px; height: 1px; background: rgb(255 255 255 / 24%); }
+.life-track i { display: block; height: 2px; margin-top: -.5px; background: var(--gold); transition: width .35s; }
+.life-audio { font-size: 11px; font-weight: 500; text-transform: uppercase; gap: 9px; letter-spacing: .16em; min-height: 40px; color: var(--muted); }
 .life-audio:hover, .life-audio[aria-pressed=true] { color: var(--gold); }
-.life-equipment { border-block: 1px solid var(--line); background: #121315; }
-.life-equipment > div { display: grid; grid-template-columns: repeat(4,1fr); min-height: 112px; align-items: center; }
-.life-tool { gap: clamp(12px,1.4vw,26px); justify-content: center; padding: 4px 16px; }
+.life-equipment { border-block: 1px solid var(--line); background: var(--surface); box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%); }
+.life-equipment > div { display: grid; grid-template-columns: repeat(4,1fr); min-height: 94px; align-items: center; }
+.life-tool { gap: clamp(12px,1.2vw,20px); justify-content: center; padding: 6px 16px; }
 .life-tool + .life-tool { border-left: 1px solid var(--line); }
 .life-tool:first-child { justify-content: start; padding-left: 0; }
 .life-tool:last-child { justify-content: end; padding-right: 0; }
-.life-tool svg { color: var(--gold); width: clamp(30px,2.8vw,46px); height: auto; flex-shrink: 0; }
-.life-tool h3 { font-size: clamp(17px,1.4vw,24px); font-weight: 650; line-height: 1.3; }
-.life-tool p { color: var(--muted); font-size: clamp(12px,1vw,16px); margin-top: 4px; }
-.life-section { padding-block: clamp(86px,9.2vw,165px); }
-.life-band { background: #121315; }
-.life-split, .life-programs { display: grid; grid-template-columns: 1fr 1fr; gap: 8%; align-items: center; }
-.life-site section h2 { font-size: clamp(52px,6.1vw,106px); }
+.life-tool svg { color: var(--gold); width: clamp(24px,2.2vw,32px); height: auto; flex-shrink: 0; }
+.life-tool h3 { font-family: var(--display); font-size: clamp(15px,1.15vw,18px); font-weight: 600; letter-spacing: -.02em; line-height: 1.25; }
+.life-tool p { color: var(--muted); font-size: clamp(12px,.9vw,14px); margin-top: 2px; }
+.life-section { padding-block: clamp(68px,7.2vw,124px); }
+.life-band {
+  background-color: var(--surface);
+  background-image:
+    linear-gradient(rgb(255 255 255 / 2.2%) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 2.2%) 1px, transparent 1px);
+  background-size: 56px 56px;
+  border-block: 1px solid var(--line);
+}
+.life-split, .life-programs { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; }
+.life-site section h2 { font-size: clamp(34px,4.4vw,68px); line-height: 1.02; letter-spacing: -.04em; }
 .life-photo { height: clamp(520px,48vw,810px); position: relative; overflow: hidden; border-radius: 14px; }
-.life-photo img, .life-gallery img { width: 100%; height: 100%; object-fit: cover; transition: transform .7s; animation: life-enter .45s ease-out; }
-.life-photo:hover img, .life-gallery button:hover img { transform: scale(1.05); }
-.life-tour { position: absolute; inset: auto 0 0; padding: 100px 7% 7%; background: linear-gradient(transparent,#000d); display: flex; justify-content: space-between; font-size: 20px; font-weight: 600; }
+.life-photo::after, .life-gallery button::after {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; z-index: 2;
+  box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .35s cubic-bezier(.22,1,.36,1);
+}
+.life-photo img, .life-gallery img { width: 100%; height: 100%; object-fit: cover; transition: filter .45s cubic-bezier(.22,1,.36,1); animation: life-enter .45s ease-out; }
+@media (hover: hover) {
+  .life-photo img, .life-gallery img { filter: brightness(.92) saturate(.88); }
+  .life-photo:hover img, .life-photo:focus-within img,
+  .life-gallery button:hover img, .life-gallery button:focus-visible img { filter: brightness(1.04) saturate(1.06); }
+}
+.life-photo:hover::after, .life-photo:focus-within::after,
+.life-gallery button:hover::after, .life-gallery button:focus-visible::after { box-shadow: inset 0 0 0 1px rgb(255 206 22 / 55%); }
+.life-tour { position: absolute; inset: auto 0 0; z-index: 1; padding: 100px 7% 7%; background: linear-gradient(transparent,#000d); display: flex; justify-content: space-between; font-size: 20px; font-weight: 600; }
+.life-tour svg { transition: transform .3s cubic-bezier(.22,1,.36,1); }
 .life-tour:hover { color: var(--gold); }
-.life-copy, .life-steps p, .life-program p, .life-info, .life-form p, .life-note { font-size: clamp(16px,1.23vw,20px); line-height: 1.65; color: var(--muted); }
-.life-copy { margin: 26px 0 30px; }
-.life-steps, .life-programs > div:first-child { border-top: 1px solid var(--line); }
-.life-steps > div, .life-program { border-bottom: 1px solid var(--line); }
-.life-steps button, .life-program > button, .life-details summary { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 18px 0; font-size: clamp(18px,1.45vw,24px); font-weight: 550; }
-.life-steps svg, .life-program svg { width: 20px; }
-.life-steps button:hover, .life-program > button:hover, .life-program > button[aria-expanded=true], .life-details summary:hover { color: var(--gold); }
-.life-steps p { margin: -4px 0 22px; }
-.life-benefits { flex-wrap: wrap; gap: 14px 22px; margin-top: 28px; }
-.life-benefits li { display: flex; align-items: center; gap: 7px; font-size: 14px; }
-.life-benefits svg { color: var(--gold); }
-.life-programs { margin-top: 50px; align-items: start; }
-.life-programs .life-photo { position: sticky; top: 100px; height: clamp(465px,52vw,810px); }
-.life-program > button { font-size: clamp(21px,1.8vw,32px); }
-.life-link { color: var(--gold); width: fit-content; font-size: 16px; gap: 10px; padding-block: 16px 24px; font-weight: 600; }
-.life-link svg { width: 18px; }
-.life-marquee { display: flex; overflow: hidden; background: var(--gold); color: #111; padding-block: 15px; }
-.life-marquee div { display: flex; flex: none; animation: life-ticker 40s linear infinite; }
+.life-tour:hover svg { transform: translate(2px,-2px); }
+.life-copy, .life-program p, .life-info, .life-form p, .life-note { font-size: clamp(15px,1.12vw,18px); line-height: 1.65; color: var(--muted); }
+.life-copy { margin: 22px 0 28px; }
+.life-about > .life-photo { height: clamp(420px, 40vw, 620px); }
+.life-about-lead { max-width: 32ch; margin: 18px 0 32px; }
+.life-pillars { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 26px; list-style: none; padding: 0; margin: 0; }
+.life-pillars li { border-top: 1px solid var(--line-strong); padding-top: 13px; display: flex; flex-direction: column; gap: 5px; transition: border-color .25s; }
+.life-pillars li:hover { border-top-color: rgb(255 206 22 / 55%); }
+.life-pillars span { font-family: var(--display); font-size: clamp(13px, 1vw, 15px); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; color: var(--gold); letter-spacing: .1em; }
+.life-pillars strong { font-size: clamp(15px, 1.08vw, 17px); font-weight: 500; letter-spacing: -.01em; line-height: 1.3; color: #f4f6f9; }
+.life-programs > div:first-child { border-top: 1px solid var(--line); }
+.life-program { border-bottom: 1px solid var(--line); }
+.life-program > button, .life-details summary { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 0; font-family: var(--display); font-size: clamp(17px,1.35vw,21px); font-weight: 600; letter-spacing: -.02em; }
+.life-program svg { width: 18px; }
+.life-program > button:hover, .life-program > button[aria-expanded=true], .life-details summary:hover { color: var(--gold); }
+.life-benefits { flex-wrap: wrap; gap: 8px; margin-top: 30px; }
+.life-benefits li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: rgb(255 255 255 / 3%); font-size: 12.5px; letter-spacing: .01em; color: #d5dae2; }
+.life-benefits svg { color: var(--gold); flex-shrink: 0; }
+.life-programs { margin-top: 40px; align-items: start; }
+.life-programs .life-photo { position: sticky; top: 96px; height: clamp(440px,46vw,700px); }
+.life-program > button { font-size: clamp(19px,1.5vw,25px); }
+.life-link { color: var(--gold); width: fit-content; font-size: 14px; gap: 8px; padding-block: 14px 22px; font-weight: 600; letter-spacing: -.005em; }
+.life-link svg { width: 16px; }
+.life-marquee { display: flex; overflow: hidden; background: var(--gold); color: var(--ink); padding-block: 12px; }
+.life-marquee div { display: flex; flex: none; animation: life-ticker 36s linear infinite; }
 .life-marquee:hover div { animation-play-state: paused; }
-.life-marquee span { font: 400 clamp(30px,3.5vw,62px)/1.3 var(--display); text-transform: uppercase; white-space: nowrap; }
-.life-marquee span::after { content: "✦"; font-family: sans-serif; margin-inline: .85em; font-size: .78em; vertical-align: .09em; }
+.life-marquee span { font: 600 clamp(15px,1.6vw,21px)/1.3 var(--display); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
+.life-marquee span::after { content: "◆"; font-size: .5em; margin-inline: 1.4em; vertical-align: .18em; opacity: .5; }
 @keyframes life-ticker { to { transform: translateX(-100%); } }
-.life-heading { align-items: end; justify-content: space-between; gap: 24px; flex-wrap: wrap; margin-bottom: 44px; }
-.life-outline { background: transparent; color: white; border: 1px solid #ffffff61; min-height: 48px; font-weight: 500; }
-.life-gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: clamp(180px,19vw,320px); gap: 12px; }
-.life-gallery button { overflow: hidden; position: relative; border-radius: 10px; background: #161616; }
-.life-gallery button:first-child { grid-column: span 2; grid-row: span 2; }
-.life-gallery button:nth-child(6), .life-gallery button:nth-child(9), .life-gallery button:nth-child(12) { grid-column: span 2; }
+.life-heading { align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
+.life-outline { background: transparent; color: #f4f6f9; border: 1px solid var(--line-strong); min-height: 44px; font-size: 13.5px; font-weight: 500; padding-inline: 22px; gap: 12px; }
+.life-gallery {
+  display: grid;
+  grid-template-columns: 8fr 3fr 13fr;
+  grid-auto-flow: row dense;
+  grid-auto-rows: clamp(118px, 11.5vw, 168px);
+  gap: 12px;
+}
+.life-gallery button { overflow: hidden; position: relative; border-radius: 14px; background: #161616; }
+/* 6-card repeating bento pattern matching the staggered 2-column + asymmetric bottom row layout */
+.life-gallery button:nth-child(6n + 1) { grid-column: 1 / span 2; grid-row: span 2; }
+.life-gallery button:nth-child(6n + 2) { grid-column: 3 / span 1; grid-row: span 1; }
+.life-gallery button:nth-child(6n + 3) { grid-column: 3 / span 1; grid-row: span 2; }
+.life-gallery button:nth-child(6n + 4) { grid-column: 1 / span 2; grid-row: span 1; }
+.life-gallery button:nth-child(6n + 5) { grid-column: 1 / span 1; grid-row: span 1; }
+.life-gallery button:nth-child(6n + 6) { grid-column: 2 / span 2; grid-row: span 1; }
+/* Keep trailing 1–2 photos balanced with no empty grid holes when expanded */
+.life-gallery button:nth-child(6n + 1):nth-last-child(2) { grid-column: 1 / span 2; grid-row: span 1; }
+.life-gallery button:nth-child(6n + 2):last-child { grid-column: 3 / span 1; grid-row: span 1; }
+.life-gallery button:nth-child(6n + 1):last-child { grid-column: 1 / -1; grid-row: span 1; }
 .life-gallery button:last-child:nth-child(14) img { object-fit: contain; padding: 10%; }
-.life-gallery span { position: absolute; inset: auto 0 0; display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 8px; padding: 55px 20px 18px; font-size: 15px; background: linear-gradient(transparent,#000d); }
+.life-gallery span { position: absolute; inset: auto 0 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; text-align: left; gap: 8px; padding: 48px 18px 16px; font-size: 13.5px; font-weight: 500; letter-spacing: -.005em; background: linear-gradient(transparent,rgb(0 0 0 / 84%)); transition: color .35s cubic-bezier(.22,1,.36,1), transform .35s cubic-bezier(.22,1,.36,1); }
+.life-gallery button:hover span, .life-gallery button:focus-visible span { color: var(--gold); transform: translateY(-2px); }
 .life-dialog { margin: auto; background: #090a0b; width: min(94vw,1100px); max-height: 94dvh; color: white; border: 1px solid var(--line); border-radius: 12px; }
 .life-dialog::backdrop { background: #000e; }
 .life-dialog video, .life-dialog img { display: block; width: 100%; max-height: 78dvh; object-fit: contain; }
@@ -136,12 +183,20 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 .life-tabs button[aria-pressed=true] { background: var(--gold); color: #090909; border-color: var(--gold); }
 .life-prices, .life-extras { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
 .life-prices { grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr)); margin-block: 24px; }
-.life-prices button { overflow-wrap: anywhere; min-width: 0; padding: clamp(18px,1.8vw,34px); min-height: 218px; background: #1c1d20; border-radius: 12px; text-align: left; display: flex; flex-direction: column; align-items: flex-start; border: 1px solid var(--line); }
-.life-prices button:hover { border-color: var(--gold); background: #252526; transform: translateY(-4px); }
-.life-prices button > span { width: 100%; display: flex; align-items: center; justify-content: space-between; font-size: 18px; font-weight: 500; gap: 6px; }
+.life-prices button {
+  overflow-wrap: anywhere; min-width: 0; padding: clamp(20px,1.8vw,30px); min-height: 196px;
+  background: linear-gradient(180deg, rgb(255 255 255 / 4%), rgb(255 255 255 / 1%)), var(--surface-elevated);
+  border-radius: 16px; text-align: left; display: flex; flex-direction: column; align-items: flex-start;
+  border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
+}
+.life-prices button:hover {
+  border-color: rgb(255 206 22 / 55%); transform: translateY(-3px);
+  box-shadow: inset 0 1px 0 rgb(255 206 22 / 25%), 0 20px 42px -24px rgb(255 206 22 / 35%);
+}
+.life-prices button > span { width: 100%; display: flex; align-items: center; justify-content: space-between; font-family: var(--display); font-size: 16px; font-weight: 600; letter-spacing: -.015em; gap: 6px; }
 .life-prices button svg, .life-prices b { color: var(--gold); }
-.life-prices strong { max-width: 100%; font-size: clamp(30px,3vw,52px); font-weight: 650; letter-spacing: -.04em; margin-top: 18px; }
-.life-prices small, .life-prices b { font-weight: 450; font-size: 14px; }
+.life-prices strong { max-width: 100%; font-family: var(--display); font-variant-numeric: tabular-nums; font-size: clamp(28px,2.7vw,44px); font-weight: 700; letter-spacing: -.04em; margin-top: 16px; }
+.life-prices small, .life-prices b { font-weight: 450; font-size: 13.5px; }
 .life-prices small { color: var(--muted); }
 .life-prices b { margin-top: 10px; }
 .life-note { font-size: 15px; margin: 23px 0 32px; }
@@ -162,17 +217,22 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 .life-info > * { display: flex; align-items: flex-start; gap: 16px; }
 .life-info svg { flex-shrink: 0; width: 20px; margin-top: 2px; color: var(--gold); }
 .life-info a:hover { color: white; }
-.life-form { background: #151618; border: 1px solid var(--line); padding: clamp(22px,3.2vw,54px); border-radius: 16px; }
-.life-form h3 { font: 400 clamp(32px,3vw,54px)/1.2 var(--display); text-transform: uppercase; }
-.life-form p { margin-block: 14px 24px; font-size: 16px; }
-.life-form label { font-size: 14px; font-weight: 500; display: block; margin-bottom: 20px; }
-.life-form :is(input,select,textarea) { width: 100%; display: block; background: #0b0c0e; border: 1px solid #ffffff38; border-radius: 7px; padding: 13px; font-size: 16px; font-weight: 400; margin-top: 8px; }
+.life-form {
+  background: linear-gradient(180deg, rgb(255 255 255 / 3%), transparent), var(--surface);
+  border: 1px solid var(--line); box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
+  padding: clamp(22px,3vw,46px); border-radius: 20px;
+}
+.life-form h3 { font: 700 clamp(26px,2.4vw,38px)/1.08 var(--display); letter-spacing: -.035em; text-transform: uppercase; }
+.life-form p { margin-block: 12px 22px; font-size: 15px; }
+.life-form label { font-size: 13px; font-weight: 500; letter-spacing: .01em; color: #d5dae2; display: block; margin-bottom: 18px; }
+.life-form :is(input,select,textarea) { width: 100%; display: block; background: var(--ink); border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 14px; font-size: 15px; font-weight: 400; margin-top: 7px; color: #f4f6f9; transition: border-color .2s, box-shadow .2s; }
+.life-form :is(input,select,textarea):focus { border-color: var(--gold); outline: none; box-shadow: 0 0 0 3px rgb(255 206 22 / 14%); }
 .life-fields, .life-visit { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 16px; }
 .life-form .life-btn { width: 100%; }
 .life-form .life-error { color: #ff9898; }
-.life-visit { margin-top: 64px; gap: 20px; }
-.life-visit > * { border-radius: 12px; width: 100%; aspect-ratio: 16/9; border: 0; background: #1c1c1c; }
-.life-visit iframe { filter: grayscale(1); }
+.life-visit { margin-top: 52px; gap: 16px; }
+.life-visit > * { border-radius: 16px; width: 100%; aspect-ratio: 16/9; border: 1px solid var(--line); background: var(--surface-elevated); }
+.life-visit iframe { filter: grayscale(1) contrast(1.06); }
 .life-chat {
   position: fixed; bottom: 22px; right: 22px; z-index: 24;
   display: grid; place-items: center; background: #146b42; color: white;
@@ -180,16 +240,16 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   box-shadow: 0 4px 20px #0006;
 }
 .life-chat:hover { transform: translateY(-3px); background: #11794a; }
-.life-footer { background: #101113; border-top: 1px solid var(--line); }
+.life-footer { background: var(--ink); border-top: 1px solid var(--line); }
 .life-footlinks, .life-credits { justify-content: space-between; gap: 20px; flex-wrap: wrap; }
-.life-footlinks { padding: 42px 0; }
-.life-credits { border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; padding: 28px 0; }
+.life-footlinks { padding: 36px 0; font-size: 14px; }
+.life-credits { border-top: 1px solid var(--line); color: var(--muted); font-size: 12.5px; padding: 22px 0; }
 @media (max-width: 1100px) {
   .life-wrap { width: 90%; }
   .life-nav nav { gap: 17px; }
   .life-nav nav a, .life-login { font-size: 14px; }
   .life-brand { gap: 8px; }
-  .life-brand img { width: 48px; height: 48px; }
+  .life-brand img { width: 42px; height: 42px; }
   .life-actions { gap: 16px; }
   .life-tool { padding-inline: 12px; gap: 10px; }
   .life-tool p { max-width: 16ch; }
@@ -205,8 +265,9 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-nav nav.is-open { display: grid; position: absolute; inset: 100% 0 auto; padding: 20px 5% 28px; gap: 0; background: #090a0b; box-shadow: 0 25px 50px #0008; }
   .life-nav nav a { padding: 12px 0; font-size: 18px; }
   .life-nav nav a::after { display: none; }
+  .life-actions .staff-login { display: none; }
   .life-menu { display: grid; place-items: center; height: 44px; width: 36px; }
-  .life-site h1 { font-size: 9vw; }
+  .life-site h1 { font-size: 7.4vw; }
   .life-intro > p { max-width: 55%; }
   .life-art img { width: 84%; right: -12%; }
   .life-equipment > div { grid-template-columns: repeat(2,1fr); padding: 12px 0; }
@@ -219,14 +280,14 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-prices { grid-template-columns: repeat(6,1fr); gap: 12px; }
   .life-prices button { grid-column: span 2; min-height: 174px; }
   .life-prices button:nth-last-child(-n+2) { grid-column: span 3; }
-  .life-gallery { grid-auto-rows: 22vw; }
+  .life-gallery { grid-auto-rows: clamp(98px, 13.5vw, 138px); gap: 10px; }
   .life-gallery span { font-size: 13px; padding: 40px 12px 12px; }
   .life-footlinks .life-brand { width: 100%; }
 }
 @media (max-width: 700px) {
   .life-wrap { width: 89%; }
-  .life-brand img { width: 41px; height: 41px; }
-  .life-brand span { font-size: 19px; }
+  .life-brand img { width: 38px; height: 38px; }
+  .life-brand span { font-size: 16px; }
   .life-nav { gap: 8px; }
   .life-actions { gap: 9px; }
   .life-login span { display: none; }
@@ -238,8 +299,8 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-art::after { background: linear-gradient(0deg,#070809 0%,#070809 34%,#07080999 54%,transparent 76%,#07080999 100%), linear-gradient(90deg,#07080975,transparent 82%); }
   .life-intro { margin: auto 0 0; padding: 40px 0 34px; }
   .life-kicker { font-size: 11px; margin-bottom: 16px; }
-  .life-site h1 { font-size: min(13.1vw,87px); line-height: 1.1; }
-  .life-intro > p { max-width: 27em; font-size: 16px; margin: 20px 0 24px; }
+  .life-site h1 { font-size: clamp(36px, 10.2vw, 58px); line-height: 1.02; }
+  .life-intro > p { max-width: 27em; font-size: 15.5px; margin: 18px 0 24px; }
   .life-flex { gap: 20px; }
   .life-site .life-flex .life-btn { font-size: 14px; min-height: 50px; padding: 0 19px; gap: 12px; }
   .life-play { gap: 9px; font-size: 14px; }
@@ -256,16 +317,21 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-tool svg { width: 23px; }
   .life-tool h3 { font-size: 15px; }
   .life-tool p { font-size: 12px; line-height: 1.35; }
-  .life-section { padding-block: 75px; }
-  .life-site section h2 { font-size: clamp(40px,10.3vw,64px); }
+  .life-section { padding-block: 60px; }
+  .life-site section h2 { font-size: clamp(32px,8.6vw,48px); }
   .life-split > .life-photo { height: 95vw; }
+  .life-about-lead { margin: 16px 0 26px; }
+  .life-pillars { gap: 16px 18px; }
+  .life-benefits { margin-top: 24px; gap: 8px; }
+  .life-benefits li { padding: 6px 12px; font-size: 12.5px; }
   .life-programs { display: flex; flex-direction: column-reverse; gap: 22px; margin-top: 30px; }
   .life-programs > div { width: 100%; }
   .life-programs .life-photo { position: relative; top: 0; height: 60vw; }
   .life-program button { font-size: 19px; }
   .life-program .life-link { font-size: 15px; }
-  .life-gallery { grid-template-columns: 1fr 1fr; grid-auto-rows: 44vw; gap: 8px; }
-  .life-gallery button:first-child { grid-row: span 1; }
+  .life-gallery { grid-auto-rows: clamp(74px, 21vw, 118px); gap: 7px; }
+  .life-gallery button { border-radius: 10px; }
+  .life-gallery span { font-size: 11px; line-height: 1.2; padding: 28px 10px 9px; }
   .life-heading { margin-bottom: 26px; }
   .life-outline { min-height: 44px; font-size: 14px; }
   .life-tabs { display: grid; grid-template-columns: 1fr 1fr; margin-top: 28px; }
@@ -280,10 +346,18 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-footlinks .life-brand { grid-column: span 2; }
   .life-credits { gap: 12px; flex-direction: column; align-items: start; }
 }
+@media (max-width: 440px) {
+  .life-nav.life-wrap { width: 92%; }
+  .life-nav .life-btn svg { display: none; }
+  .life-nav .life-btn { min-height: 36px; padding-inline: 12px; font-size: 12px; }
+  .life-brand span { font-size: 15px; }
+  .life-brand img { width: 34px; height: 34px; }
+  .life-actions { gap: 6px; }
+}
 @media (max-width: 385px) {
   .life-nav .life-btn svg { display: none; }
-  .life-brand span { font-size: 17px; }
-  .life-brand img { width: 35px; height: 35px; }
+  .life-brand span { font-size: 15px; }
+  .life-brand img { width: 34px; height: 34px; }
   .life-actions { gap: 6px; }
   .life-flex { gap: 12px; }
   .life-site .life-flex .life-btn { padding-inline: 14px; gap: 6px; }
@@ -291,7 +365,7 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-tool { flex-direction: column; }
 }
 @media (max-width: 355px) {
-  .life-brand span { font-size: 15px; }
+  .life-brand span { font-size: 13.5px; }
   .life-nav .life-btn { padding-inline: 10px; }
   .life-nav .life-menu { width: 28px; }
   .life-flex { gap: 10px; }

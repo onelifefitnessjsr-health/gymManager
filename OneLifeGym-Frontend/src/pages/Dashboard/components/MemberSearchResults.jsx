@@ -1,12 +1,17 @@
+import { UserRoundSearch } from 'lucide-react';
 import { displayedSubscription } from '@/utils/dates';
 
 export default function MemberSearchResults({ query, loading, error, results, onSelectMember }) {
   return (
-    <div className="p-6 overflow-y-auto custom-scrollbar flex-1" style={{ minHeight: '30vh' }}>
+    <div className="custom-scrollbar flex min-h-[30vh] flex-1 flex-col overflow-y-auto p-6">
       {query.trim() === '' ? (
-        <div className="text-center text-gray-400 py-8 text-lg select-none">
-          🔍 <span className="font-semibold">Enter something to search for members!</span>
-          <div className="text-sm text-(--muted) mt-1">Try typing a name, member ID, or phone number.</div>
+        <div className="m-auto flex max-w-60 flex-col items-center gap-3 text-center">
+          <div className="grid size-11 place-items-center rounded-xl border border-(--edge) bg-(--control) text-(--accent)">
+            <UserRoundSearch size={22} strokeWidth={1.75} aria-hidden="true" />
+          </div>
+          <p className="text-sm leading-relaxed text-balance text-(--muted)">
+            Search by name, member&nbsp;ID, or phone&nbsp;number.
+          </p>
         </div>
       ) : loading ? (
         <div className="text-center text-gray-500 py-4 animate-pulse">Searching...</div>

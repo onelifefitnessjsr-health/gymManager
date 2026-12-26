@@ -1,17 +1,7 @@
 import { useQuery } from '@tanstack/react-query';
 import { useUser } from '@/app/context/useUser';
-import { getRecentMembers } from '@/api/members';
 import { getExpiredSubscriptions, getExpiringSoonSubscriptions } from '@/api/subscriptions';
 import { getPendingCount } from '@/api/approvals';
-
-export function useRecentMembers() {
-  const { scope } = useUser();
-  return useQuery({
-    queryKey: ['dashboard', 'recent', scope],
-    queryFn: getRecentMembers,
-    enabled: scope?.role === 'manager',
-  });
-}
 
 export function useExpiredSubscriptions() {
   const { scope } = useUser();

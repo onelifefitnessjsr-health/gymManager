@@ -35,8 +35,13 @@
   color: var(--foreground);
 }
 
+.analytics-page > .staff-summary > div:first-child dd,
 .analytics-page > .staff-summary dd.text-emerald-700 {
-  color: var(--analytics-lime);
+  color: #25d366;
+}
+
+.analytics-page > .staff-summary > div:nth-child(2) dd {
+  color: #f87171;
 }
 
 .analytics-page > .staff-summary dd.text-red-700 {

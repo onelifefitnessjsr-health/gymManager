@@ -3,7 +3,7 @@ import { Plus, Search, Users } from "lucide-react";
 
 export default function MembersToolbar({ onAddMember, onSearch }) {
   return (
-    <div className="dashboard-toolbar rounded-t-2xl border p-5 sm:p-6">
+    <div className="dashboard-toolbar rounded-t-2xl border px-4 py-5 sm:p-6">
       {/* MOBILE VIEW */}
       <div className="sm:hidden space-y-4">
         <div className="flex items-center justify-between">

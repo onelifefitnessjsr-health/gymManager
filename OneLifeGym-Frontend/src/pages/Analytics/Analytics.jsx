@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { useUser } from '@/app/context/useUser';
 import { useFinanceSummary } from '@/api/finance';
 import EarningsSummary from '@/components/finance/EarningsSummary';
+import FinancialBreakdownChart from '@/components/finance/FinancialBreakdownChart';
 import AnalyticsHeader from './components/AnalyticsHeader';
 import FinanceSummaryCards from './components/FinanceSummaryCards';
 import MemberBreakdown from './components/MemberBreakdown';
@@ -30,6 +31,7 @@ export default function Analytics() {
       {!finance.isError && finance.data && <>
         <EarningsSummary data={finance.data}/>
         <FinanceSummaryCards data={finance.data}/>
+        <FinancialBreakdownChart data={finance.data}/>
       </>}
       <MemberBreakdown/>
       <TransactionsTable key={`${filter.period}:${filter.start || ''}:${filter.end || ''}`} filter={filter}/>

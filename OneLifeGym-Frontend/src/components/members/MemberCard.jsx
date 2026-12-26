@@ -14,7 +14,7 @@ const Avatar = ({ image, name }) => {
       <img
         src={image}
         alt={name}
-        className="w-12 h-12 rounded-full object-cover flex-shrink-0 border border-gray-200"
+        className="member-card-avatar w-12 h-12 rounded-full object-cover flex-shrink-0 border border-gray-200"
       />
     );
   }
@@ -22,7 +22,7 @@ const Avatar = ({ image, name }) => {
     ? name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase()
     : "?";
   return (
-    <div className="member-avatar-placeholder w-12 h-12 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center flex-shrink-0">
+    <div className="member-card-avatar member-avatar-placeholder w-12 h-12 rounded-full bg-gray-100 border border-gray-200 flex items-center justify-center flex-shrink-0">
       <span className="text-sm font-bold text-gray-500">{initials}</span>
     </div>
   );
@@ -43,18 +43,18 @@ export default function MemberCard({ member, onClick, label }) {
     >
       <Avatar image={member.image} name={member.name} />
 
-      <div className="flex-1 min-w-0">
-        <div className="flex items-baseline gap-1.5 min-w-0">
-          <span className="font-semibold text-gray-900 text-sm truncate leading-tight">
+      <div className="member-card-details flex-1 min-w-0">
+        <div className="member-card-identity flex items-baseline gap-1.5 min-w-0">
+          <span className="member-card-name font-semibold text-gray-900 text-sm truncate leading-tight">
             {member.name}
           </span>
           {member.serial_no && (
-            <span className="text-[11px] text-gray-400 font-medium flex-shrink-0">
+            <span className="member-card-id text-[11px] text-gray-400 font-medium flex-shrink-0">
               #{member.serial_no}
             </span>
           )}
         </div>
-        <div className="mt-0.5">
+        <div className="member-card-plan mt-0.5">
           {plan ? (
             <span className="text-xs text-gray-500 [overflow-wrap:anywhere]">{plan}</span>
           ) : (
@@ -63,8 +63,8 @@ export default function MemberCard({ member, onClick, label }) {
         </div>
       </div>
 
-      <div className="flex-shrink-0 text-right">
-        <span className="text-sm font-bold text-gray-700 tabular-nums whitespace-nowrap">
+      <div className="member-card-status-column flex-shrink-0 text-right">
+        <span className="member-card-status text-sm font-bold text-gray-700 tabular-nums whitespace-nowrap">
           {rightText}
         </span>
       </div>

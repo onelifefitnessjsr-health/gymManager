@@ -1,8 +1,9 @@
-import { Bell } from "lucide-react";
+// Hidden per client request (kept for future use).
+// import { Bell } from "lucide-react";
 import MenuButton from "@/components/sidebar/MenuButton";
 import gymConfig from "@/config/gym.config";
 
-export default function DashboardHeader({ gymName, role, pendingCount, onBellClick }) {
+export default function DashboardHeader({ gymName, role /*, pendingCount, onBellClick */ }) {
   return (
     <div className="dashboard-header mb-4 flex items-center gap-1 sm:mb-6 sm:gap-3">
       <MenuButton/>
@@ -14,6 +15,9 @@ export default function DashboardHeader({ gymName, role, pendingCount, onBellCli
           {role === "admin" ? "Admin Manager" : "Membership Manager"}
         </span>
       </div>
+      {/* Keeps the mobile title centered while the notification bell is hidden. */}
+      <div className="size-11 shrink-0 sm:hidden" aria-hidden="true"/>
+      {/* Notification bell hidden per client request (kept for future use).
       <button onClick={onBellClick} className="relative grid size-11 shrink-0 place-items-center rounded-xl"
         title="Pending approval requests" aria-label="Pending approval requests">
         <Bell size={22} strokeWidth={1.9} className="max-sm:size-5" aria-hidden="true"/>
@@ -23,6 +27,7 @@ export default function DashboardHeader({ gymName, role, pendingCount, onBellCli
           </span>
         )}
       </button>
+      */}
     </div>
   );
 }

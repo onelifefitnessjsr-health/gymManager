@@ -33,3 +33,37 @@
 
 .expense-year-button:enabled:hover { background-color: var(--control); }
 .expense-year-button:disabled { opacity: 0.35; }
+
+.staff-shell .expense-row:focus-visible { outline-offset: -2px; }
+
+@media (width < 48rem) {
+  .expense-row {
+    grid-template-columns: minmax(0, 1fr) fit-content(55%);
+    align-items: baseline;
+    gap: .25rem .75rem;
+    padding: .75rem;
+  }
+
+  .expense-row:first-of-type { border-top: 0; }
+
+  .expense-row :is(.expense-row-name, .expense-row-amount) {
+    grid-row: 1;
+    font-size: .9375rem;
+  }
+
+  .expense-row :is(.expense-row-date, .expense-row-edit) {
+    grid-row: 2;
+    font-size: .8125rem;
+    line-height: 1.125rem;
+  }
+
+  .expense-row :is(.expense-row-name, .expense-row-date) { grid-column: 1; }
+  .expense-row :is(.expense-row-amount, .expense-row-edit) { grid-column: 2; }
+  .expense-row-edit { justify-self: end; }
+
+  .expense-row-description {
+    grid-area: 3 / 1 / 4 / -1;
+    font-size: .8125rem;
+    line-height: 1.125rem;
+  }
+}

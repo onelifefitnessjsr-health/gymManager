@@ -5,8 +5,8 @@ import gymConfig from './src/config/gym.config.js'
 const escapeHtml = (s) =>
   String(s).replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 
-// Public pages listed in the sitemap
-const SITEMAP_PATHS = ['/', '/about', '/programs', '/gallery', '/membership', '/contact', '/user-register']
+// Public pages listed in the sitemap ('/user-register' hidden per client request)
+const SITEMAP_PATHS = ['/', '/about', '/programs', '/gallery', '/membership', '/contact' /*, '/user-register' */]
 
 function sitemapXml() {
   const urls = SITEMAP_PATHS.map((p) => `  <url>\n    <loc>${gymConfig.seo.siteUrl}${p}</loc>\n  </url>`).join('\n')

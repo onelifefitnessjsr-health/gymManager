@@ -1,6 +1,6 @@
 import { DAY, today } from './planTerms.js';
 
-const genders = ['Male', 'Female', 'Other', 'Prefer not to say'];
+const genders = ['Male', 'Female', 'Couple', 'Other', 'Prefer not to say'];
 const gymTimes = ['morning', 'afternoon', 'evening'];
 
 function increment(counts, key) {

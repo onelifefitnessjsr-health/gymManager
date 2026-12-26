@@ -1,4 +1,4 @@
-# One Life Gym – Frontend
+# 1 Life Fitness – Frontend
 
 React 19 + Vite + Tailwind + React Query.
 
@@ -12,11 +12,11 @@ npm run build
 
 `npm run dev` uses the private `.env.example` with Node 20.19+ or 22.12+. Set `VITE_API_BASE_URL` to the local backend URL without a trailing slash. Reserve `.env` for production builds. Never commit either file or put secrets in browser settings.
 
-## One Life Gym configuration
+## 1 Life Fitness configuration
 
 The development landing page links to `/admin-signup` and `/dashboardpanel`. With local first-admin setup enabled on the backend, create one test account, then sign in. Production excludes the admin signup and signup verification screens and temporary links. Use the backend's `npm run create-admin` command for initial production setup. Owners sign in at `/dashboardpanel` and use **Forgot password?** there for email recovery.
 
-- Edit `src/config/gym.config.js` for public identity, search metadata, the contact number, map, media, programs, gallery and non-membership extras. The same public identity appears in the member portal and workout guide. Set `googleAnalyticsId` only after the gym provides its own property.
+- Edit `src/config/gym.config.js` for public identity, search metadata, the contact number, map, media, programs, gallery and non-membership extras. The same public identity appears in the member portal. Set `googleAnalyticsId` only after the gym provides its own property.
 - Store client-owned assets under `public/one-life/`. The landing page uses local videos and fonts. Keep the music attribution when using the soundtrack.
 - The five public paths `/about`, `/programs`, `/gallery`, `/membership` and `/contact` open sections of the same landing page. The membership buttons preselect a public plan in the contact form. The visitor reviews the message in WhatsApp. The form does not store a member or collect payment.
 - Admins sign in at `/dashboardpanel` and open **Plans** at `/admin/plans`. The catalog starts empty. Create an active plan before onboarding. Check public visibility to offer it on the website and at `/user-register`. A paused or archived plan stays in history. Restore returns an archived plan to paused status.
@@ -50,7 +50,7 @@ src/
 ├── components/               UI used across screens, including routing guards
 ├── api/                      shared HTTP client and endpoint functions
 ├── config/                   gym, API and subscription settings
-├── utils/                    dates, subscription display and workout guide
+├── utils/                    dates and subscription display
 └── styles/                   global CSS
 ```
 
@@ -61,7 +61,7 @@ src/
 - Start at `src/app/router.jsx` to find the screen used by a URL. For example, `/admin/finance` renders `src/pages/Analytics/Analytics.jsx`. Multiple URLs can render the same screen.
 - Each screen has a matching `<PageName>.jsx` entry and a private `components/` folder. Add `hooks/` for page-specific data and effects, and `utils/` for private helpers. Create these folders only when needed.
 - Compose the screen from small, named sections. Keep state and handlers near the component that uses them. For example, the dashboard's `SubscriptionOverview` controls both status cards and the list dialog.
-- Use relative imports within a page and `@/` for shared dependencies. Put common helpers in `src/utils/`. Both workout guide pages use the catalog and metadata hook in `src/utils/workoutGuide/`.
+- Use relative imports within a page and `@/` for shared dependencies. Put common helpers in `src/utils/`.
 - Put UI used on multiple screens under `src/components/`, grouped by purpose. Dashboard and All Members both import `@/components/members/MembersTable`. The dashboard's recent members section stays in `src/pages/Dashboard/components/RecentMembers.jsx`. Never import another page's private components.
 
 ### Shared UI kit (`src/components/ui`)

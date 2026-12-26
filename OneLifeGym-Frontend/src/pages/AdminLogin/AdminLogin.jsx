@@ -50,11 +50,13 @@ export default function AdminLogin() {
             <p className="text-sm text-neutral-300">Managers use their email. Admins can also use their username.</p>
           </div>
           <AdminLoginForm loading={loading} onSubmit={handleSubmit} />
+          {/* Temporarily hidden; re-enable if local new-gym signup is needed again.
           {import.meta.env.DEV && (
             <NavLink to="/admin-signup" className="flex min-h-11 items-center justify-center rounded-md border border-neutral-600 px-2 text-center font-medium text-neutral-200 hover:bg-neutral-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white">
               Create new gym account
             </NavLink>
           )}
+          */}
           {memberPortalEnabled && <p className="text-sm text-center mt-2">
             <NavLink to="/user-login" className="font-medium text-neutral-300 underline underline-offset-2 hover:text-white">
               Login as user

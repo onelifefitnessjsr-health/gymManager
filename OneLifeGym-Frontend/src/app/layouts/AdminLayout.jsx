@@ -2,6 +2,7 @@ import { lazy, Suspense, useEffect, useLayoutEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 import { LoaderCircle } from 'lucide-react';
 import useAddMemberDraft from '@/components/members/useAddMemberDraft';
+import { useUser } from '@/app/context/useUser';
 import Sidebar from '@/components/sidebar/Sidebar';
 import '@/styles/staff.css';
 
@@ -26,6 +27,7 @@ export default function AdminLayout() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [pendingPath, setPendingPath] = useState(null);
   const { pathname } = useLocation();
+  const isAdmin = useUser().user?.role === 'admin';
   const { openAddMember, draftId, isOpen, closeAddMember, clearAddMember } = useAddMemberDraft();
 
   useLayoutEffect(() => {
@@ -66,11 +68,11 @@ export default function AdminLayout() {
       <main className="admin-root min-w-0 flex-1 overflow-x-hidden">
         {switching ? pageLoading : (
           <Suspense key={pathname} fallback={pageLoading}>
-            <Outlet context={{ desktop, expanded, toggle, openAddMember }}/>
+            <Outlet context={{ desktop, expanded, toggle, ...(isAdmin ? { openAddMember } : {}) }}/>
           </Suspense>
         )}
         {/* Keep the form mounted outside the route outlet and inside the staff styles. */}
-        {draftId !== undefined && <Suspense fallback={null}>
+        {isAdmin && draftId !== undefined && <Suspense fallback={null}>
           <AddMemberModal key={draftId} isOpen={isOpen} onClose={closeAddMember} onSaved={clearAddMember}/>
         </Suspense>}
       </main>

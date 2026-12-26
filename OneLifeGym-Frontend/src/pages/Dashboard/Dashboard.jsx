@@ -2,8 +2,6 @@ import "./Dashboard.css";
 import { useUser } from "@/app/context/useUser";
 import DashboardNavigation from "./components/DashboardNavigation";
 import SubscriptionOverview from "./components/SubscriptionOverview";
-import ManagerOnboarding from "./components/ManagerOnboarding";
-import ManagerRecentMembers from "./components/ManagerRecentMembers";
 import MonthlyOverview from "./components/MonthlyOverview";
 import MembersSection from "./components/MembersSection";
 
@@ -15,12 +13,7 @@ export default function Dashboard() {
       <DashboardNavigation gymName={user?.gym_name} />
       {user.role === "admin" && <MonthlyOverview />}
       <SubscriptionOverview />
-      {user.role === "admin" ? <MembersSection /> : (
-        <>
-          <ManagerOnboarding />
-          <ManagerRecentMembers />
-        </>
-      )}
+      {user.role === "admin" && <MembersSection />}
     </div>
   );
 }

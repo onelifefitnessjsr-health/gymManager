@@ -11,7 +11,7 @@ export default function SubscriptionListModal({ expired, members = [], onClose }
   return (
     <>
       <SheetModal
-        title={expired ? "Expired Subscriptions" : "Expiring Soon"}
+        title={expired ? "Expired Subscriptions" : "Renewal Soon"}
         subtitle={expired ? countLabel : `${countLabel} · next 10 days`}
         onClose={onClose}
       >

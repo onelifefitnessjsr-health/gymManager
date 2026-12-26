@@ -12,14 +12,15 @@ export default function Footer({ onLogin }) {
           <a href="#programs">Programs</a>
           <a href="#gallery">Gallery</a>
           <a href="#membership">Membership</a>
-          <Link to="/workout-guide">Workout guide</Link>
+          <Link to="/terms-and-conditions">Terms &amp; Conditions</Link>
+          {/* Online registration link hidden per client request (kept for future use).
           {onLogin ? <button onClick={onLogin}>Member login</button> : <Link to="/user-register">Online registration</Link>}
+          */}
+          {onLogin && <button onClick={onLogin}>Member login</button>}
           <a href="#home" aria-label="Back to top" className="life-circle"><ArrowUp /></a>
         </div>
         <div className="life-credits">
           <span>© {new Date().getFullYear()} {gym.name}, {gym.city}. {gym.tagline}.</span>
-          <span>Check with your doctor before starting a new training program.</span>
-          <span>Music · “Embrace” by Sappheiros</span>
           <a href="https://synapselabs.vercel.app/" target="_blank" rel="noreferrer">Designed by Synapse Labs</a>
         </div>
       </div>
