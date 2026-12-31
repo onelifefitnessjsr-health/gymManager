@@ -8,7 +8,7 @@ const subscriptionSchema = new mongoose.Schema({
   status: { type: String, enum: ['Active', 'Expired', 'Upcoming'], default: 'Active' },
   amount: { type: Number },
   registrationFee: { type: Number, default: 0 },
-  source: { type: String, enum: ['staff', 'self_registration'], default: 'staff' },
+  source: { type: String, enum: ['staff', 'self_registration', 'fitboat'], default: 'staff' },
   extra_days: { type: Number, default: 0 },
   start_date: { type: Date },
   end_date: { type: Date },

@@ -256,7 +256,8 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   await post(admin,'/member/add',{...details, paymentMethod:'cheque'},400);
   const created = await post(admin,'/member/add',details,201);
   assert.deepEqual(created,{success:true});
-  await post(admin,'/member/add',details,409);
+  await User.updateOne({ _id: imported._id }, { email: 'unique@example.invalid' });
+  await post(admin,'/member/add',{ ...details, email: 'unique@example.invalid' },409);
   const member = await User.findOne({name:'Example'});
   assert.equal(member.serial_no,'1507');
   assert.equal(member.dob,undefined);
@@ -411,7 +412,8 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
     assert.equal(await optedIn(), false);
     await put(admin, profile, { whatsappConsent: 'yes' });
     assert.equal(await optedIn(), true);
-    await put(admin, profile, { phone_number: '9000000022' });
+    await put(admin, profile, { phone_number: details.phone_number });
+    assert.equal(await User.countDocuments({ gym_id: owner._id, phone_number: details.phone_number }), 2);
     assert.equal(await optedIn(), false);
     await put(admin, profile, { phone_number: reg.phone });
   });
@@ -706,8 +708,8 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   assert.deepEqual(await counts(), beforeUpload);
   await post(admin, '/member/add', firstEnrollment, 201);
   assert.deepEqual(await counts(), beforeUpload.map(n => n + 1));
-  const duplicate = await post(admin, '/member/add', multipart(firstEnrollment, syntheticPhoto), 409);
-  assert.match(duplicate.message, /mobile number is already registered/i);
+  const sharedPhoto = await post(admin, '/member/add', multipart(firstEnrollment, syntheticPhoto), 503);
+  assert.equal(sharedPhoto.field, 'image');
   noStorage.mock.restore();
 
   const staged = await counts();

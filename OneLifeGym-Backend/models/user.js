@@ -83,7 +83,8 @@ const userSchema = new mongoose.Schema({
 
 userSchema.index({ gym_id: 1, is_approved: 1, _id: -1 });
 userSchema.index({ gym_id: 1, updatedAt: -1 });
-for (const field of ['phone_number', 'serial_no', 'email']) {
+// Family members may share a contact number. Identity stays tied to the member ID.
+for (const field of ['serial_no', 'email']) {
   userSchema.index({ gym_id: 1, [field]: 1 }, {
     unique: true, partialFilterExpression: { [field]: { $type: 'string', $gt: '' } }
   });

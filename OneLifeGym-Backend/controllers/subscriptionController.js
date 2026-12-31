@@ -4,7 +4,7 @@ import { afterPayment } from '../services/invoiceDelivery.js';
 import Finance from '../models/finance.js';
 import User from '../models/user.js';
 import { assign, ensureAvailable, withMember } from '../services/subscriptions.js';
-import { activePlan, check, dateLabel, failure, statusFor, subscriptionTerms, today, DAY } from '../services/planTerms.js';
+import { activePlan, check, dateLabel, failure, parseDay, statusFor, subscriptionTerms, today, DAY } from '../services/planTerms.js';
 import { paymentDetails, totalPaid } from '../services/membershipPayment.js';
 
 export async function addSubscription(req, res) {
@@ -75,6 +75,23 @@ async function changeSubscription(req, res, work) {
 export function updateSubscription(req, res) {
   return changeSubscription(req, res, async (member, sub, filter) => {
     check(req.body.updatedAt === sub.updatedAt.toISOString(), 'Subscription changed. Reopen it to edit.', 409);
+    // Imported snapshots have no Finance entry. Preserve their original monetary terms.
+    if (sub.source === 'fitboat') {
+      check(Object.keys(req.body).every(key => ['updatedAt', 'start_date', 'end_date'].includes(key)),
+        'Only dates can be changed for imported subscriptions.');
+      const start_date = parseDay(req.body.start_date);
+      const end_date = parseDay(req.body.end_date);
+      check(end_date >= start_date, 'Expiry must be on or after the start date.');
+      await ensureAvailable(member, { start_date, end_date }, sub._id);
+      const now = today();
+      const saved = await Subscription.updateOne({ ...filter, updatedAt: sub.updatedAt }, { $set: {
+        start_date, end_date, status: statusFor(start_date, end_date, now),
+        days_left: Math.max(0, (end_date - Math.max(+start_date, +now)) / DAY + 1),
+        ...(+end_date !== +sub.end_date && { reminderSent: false, messageSent: false }),
+      } });
+      check(saved.matchedCount, 'Subscription changed. Reopen it to edit.', 409);
+      return;
+    }
     // Keeping the original snapshot must work even if the catalog entry is archived.
     const plan = req.body.planId ? await activePlan(member.gym_id, req.body) :
       { ...sub, _id: sub.planId, name: sub.plan };
@@ -122,7 +139,9 @@ export function updateSubscription(req, res) {
 export function deleteSubscription(req, res) {
   return changeSubscription(req, res, async (member, sub, filter) => {
     const payment = { subscription: sub._id, admin: member.gym_id, user: member._id };
-    if (sub.source !== 'self_registration') {
+    const expectsPayment = sub.source !== 'self_registration' &&
+      (sub.source !== 'fitboat' || Number.isFinite(sub.amount));
+    if (expectsPayment) {
       check(await Finance.exists(payment), 'Payment record missing. Review this subscription.', 409);
     }
     const removed = await User.updateOne({ _id: member._id, gym_id: member.gym_id, subscriptions: sub._id },
@@ -132,7 +151,7 @@ export function deleteSubscription(req, res) {
       const deleted = await Subscription.deleteOne({ ...filter, updatedAt: sub.updatedAt });
       check(deleted.deletedCount, 'Subscription changed. Refresh and try again.', 409);
       const paid = await Finance.deleteOne(payment);
-      check(paid.deletedCount || sub.source === 'self_registration', 'Payment record missing. Review this subscription.', 409);
+      check(paid.deletedCount || !expectsPayment, 'Payment record missing. Review this subscription.', 409);
     } catch (error) {
       await Subscription.updateOne(filter, { $setOnInsert: sub }, { upsert: true });
       await User.updateOne({ _id: member._id, gym_id: member.gym_id }, { $addToSet: { subscriptions: sub._id } });

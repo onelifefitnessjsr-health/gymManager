@@ -152,9 +152,10 @@ export async function userLogin(req, res) {
             'Enter a valid phone number and date of birth.');
         check(/^[a-f0-9]{24}$/i.test(process.env.GYM_ID || ''), 'Sign-in unavailable.', 503);
         const start = parseDay(dob.includes('/') ? dob.split('/').reverse().join('-') : dob);
-        const user = await User.findOne({ gym_id: process.env.GYM_ID, phone_number: phone,
-            dob: { $gte: start, $lt: new Date(+start + DAY) }, is_approved: true, is_banned: false });
-        if (!user || !await startSession(user, 'user', res)) return unauthorized(res);
+        const matches = await User.find({ gym_id: process.env.GYM_ID, phone_number: phone,
+            dob: { $gte: start, $lt: new Date(+start + DAY) }, is_approved: true, is_banned: false }).limit(2);
+        const [user] = matches;
+        if (matches.length !== 1 || !await startSession(user, 'user', res)) return unauthorized(res);
         return res.json({ success: true, message: 'Login successful', user: {
             name: user.name, email: user.email, userId: user._id, role: 'user', gym_id: user.gym_id
         } });
@@ -170,12 +171,8 @@ export const userRegister = async (req, res) => {
         const details = memberDetails({ ...req.body, phone_number: req.body.phone }, { required: true });
         const newUserData = { ...details, gym_id,
             whatsappOptIn: !!details.phone_number && req.body.whatsappConsent === "yes" };
-        const contact = Object.fromEntries(['phone_number', 'email']
-            .filter(key => details[key]).map(key => [key, details[key]]));
-        if (Object.keys(contact).length) {
-            const exists = await User.exists({ gym_id, $or: Object.entries(contact).map(([key, value]) => ({ [key]: value })) });
-            check(!exists, 'This mobile number or email is already registered.', 409);
-        }
+        if (details.email) check(!await User.exists({ gym_id, email: details.email }),
+            'This email is already registered.', 409);
         if (req.body.planId) {
             const { _id, name, version, price, unit, duration } = await activePlan(gym_id, req.body, true);
             newUserData.requestedPlan = { planId: _id, plan: name, version, price, unit, duration };

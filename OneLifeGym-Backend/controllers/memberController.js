@@ -64,12 +64,8 @@ export async function addMember(req, res) {
     await prepareAssignment(gym_id, req.body, req.user.role, true);
     if (req.file) {
       stage = 'photo';
-      // Check contacts before sending a photo to storage. The unique indexes still guard concurrent writes.
-      for (const [key, label] of [['phone_number', 'Mobile number'], ['email', 'Email']]) {
-        if (fields[key]) {
-          check(!await User.exists({ gym_id, [key]: fields[key] }), label + ' is already registered at this gym.', 409);
-        }
-      }
+      if (fields.email) check(!await User.exists({ gym_id, email: fields.email }),
+        'Email is already registered at this gym.', 409);
       fields.image = await uploadMemberPhoto(req.file, 3);
     }
     stage = 'profile';

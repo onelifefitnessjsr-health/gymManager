@@ -6,7 +6,8 @@ const financeSchema = new mongoose.Schema({
   user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
   type: { type: String, enum: ['income'], required: true, default: 'income' },
   amount: { type: Number, required: true },
-  method: { type: String, enum: paymentMethods },
+  // Imported FitBoat payments include Paytm. Staff input still uses paymentMethods.
+  method: { type: String, enum: [...paymentMethods, 'paytm'] },
   description: { type: String },
   subscription: { type: mongoose.Schema.Types.ObjectId, ref: 'Subscription', unique: true, sparse: true },
   planId: { type: mongoose.Schema.Types.ObjectId, ref: 'Plan' },

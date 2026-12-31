@@ -25,13 +25,16 @@ function DetailRows({ rows, total }) {
 }
 
 export default function SubscriptionDetails({ subscription: sub, member, onClose }) {
-  const totalLabel = sub.payment ? 'Total paid' : sub.source === 'self_registration' ? 'Quoted total' : 'Recorded total';
+  const imported = sub.source === 'fitboat';
+  const totalLabel = imported ? 'Paid in FitBoat' : sub.payment ? 'Total paid' : sub.source === 'self_registration' ? 'Quoted total' : 'Recorded total';
   const payment = [
     ['Plan price', Number.isFinite(sub.price) ? priceText(sub.price) : '—'],
     ['Discount', sub.discount > 0 ? '−' + priceText(sub.discount) : priceText(0)],
     ['Registration fee', priceText(sub.registrationFee ?? 0)],
-    ['Purchase date', formatDate(sub.payment?.date)],
-    ['Payment method', paymentMethodLabels[sub.payment?.method] || '—'],
+    ...(sub.payment || !imported ? [
+      ['Purchase date', formatDate(sub.payment?.date)],
+      ['Payment method', paymentMethodLabels[sub.payment?.method] || '—'],
+    ] : []),
   ];
   const validity = [
     ['Start date', formatDate(sub.start_date)],
@@ -57,8 +60,10 @@ export default function SubscriptionDetails({ subscription: sub, member, onClose
         <div className="grid gap-3 sm:grid-cols-2">
           <section className="rounded-xl border border-(--edge) p-3">
             <h4 className="mb-3 text-sm font-bold">Payment</h4>
-            <DetailRows rows={payment}
-              total={{ label: totalLabel, value: Number.isFinite(sub.totalAmount) ? priceText(sub.totalAmount) : '—' }} />
+            {imported && !Number.isFinite(sub.totalAmount)
+              ? <p className="text-sm text-(--muted)">No payment details imported.</p>
+              : <DetailRows rows={payment}
+                  total={{ label: totalLabel, value: Number.isFinite(sub.totalAmount) ? priceText(sub.totalAmount) : '—' }} />}
           </section>
           <section className="rounded-xl border border-(--edge) p-3">
             <h4 className="mb-3 text-sm font-bold">Validity</h4>

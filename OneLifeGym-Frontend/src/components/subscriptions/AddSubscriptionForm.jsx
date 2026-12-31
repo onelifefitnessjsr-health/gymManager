@@ -4,6 +4,19 @@ import toast from 'react-hot-toast';
 import { addSubscription, updateSubscription } from '@/api/subscriptions';
 import PlanFields from './PlanFields';
 import PaymentFields from './PaymentFields';
+import StaffDateInput from '@/components/ui/StaffDateInput';
+
+function ImportedDates({ original }) {
+  const [start, setStart] = useState(original.start_date.slice(0, 10));
+  const [end, setEnd] = useState(original.end_date.slice(0, 10));
+  return (
+    <div className="space-y-3">
+      <p>{original.plan} · Imported from FitBoat</p>
+      <StaffDateInput label="Start date" name="start_date" required value={start} onDateChange={setStart} />
+      <StaffDateInput label="Expiry date" name="end_date" required min={start} value={end} onDateChange={setEnd} />
+    </div>
+  );
+}
 
 export default function AddSubscriptionForm({ memberId, original, onSuccess, onCancel, schedule }) {
   const [busy, setBusy] = useState(false);
@@ -38,7 +51,8 @@ export default function AddSubscriptionForm({ memberId, original, onSuccess, onC
       <h3 ref={heading} tabIndex={-1} className="text-base font-semibold text-zinc-900 outline-none">
         {original ? 'Edit subscription' : 'Add or renew subscription'}
       </h3>
-      <PlanFields original={original} schedule={schedule}/>
+      {original?.source === 'fitboat' ? <ImportedDates original={original}/> :
+        <PlanFields original={original} schedule={schedule}/>}
       {(!original || original.source === 'self_registration') && <PaymentFields/>}
       {error && <p role="alert" className="text-red-700">{error}</p>}
       <div className="flex gap-3">

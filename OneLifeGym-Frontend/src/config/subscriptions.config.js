@@ -17,6 +17,7 @@ export const paymentMethodOptions = {
 // Keep legacy keys so older recorded transactions and invoices still display cleanly.
 export const paymentMethodLabels = {
   ...paymentMethodOptions,
+  paytm: 'Paytm',
   debit_card: 'Debit card',
   credit_card: 'Credit card',
   bank_transfer: 'Bank transfer',

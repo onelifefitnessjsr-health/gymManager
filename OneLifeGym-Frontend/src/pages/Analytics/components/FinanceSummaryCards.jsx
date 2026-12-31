@@ -8,7 +8,7 @@ export default function FinanceSummaryCards({ data }) {
       <div className="grid min-w-0 grid-cols-2 gap-3 md:grid-cols-1">
         <div data-tone="blue" className="staff-highlight analytics-metric rounded-xl p-3 sm:p-4">
           <h2 className="flex items-center justify-between gap-1 text-xs font-medium text-(--muted) sm:text-sm">
-            Total subscriptions <UserCheck size={18} className="hidden text-(--tone) sm:block" aria-hidden="true"/>
+            Subscriptions sold <UserCheck size={18} className="hidden text-(--tone) sm:block" aria-hidden="true"/>
           </h2>
           <p className="mt-1 text-xl font-bold tabular-nums sm:text-2xl">{data.subscriptions}</p>
         </div>
