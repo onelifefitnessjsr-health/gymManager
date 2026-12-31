@@ -27,7 +27,7 @@ export default function MembersFilterBar({
         </select>
         <button
           onClick={onAddMember}
-          className="staff-primary staff-page-control"
+          className="staff-primary staff-page-control [--primary:#2563eb] [--primary-hover:#1d4ed8] [--primary-foreground:#ffffff]"
         >
           + Add Member
         </button>
@@ -49,7 +49,7 @@ export default function MembersFilterBar({
           type="submit"
           disabled={!searchInput.trim() || (isSearching && !search.waiting)}
           aria-label={isSearching ? 'Searching' : 'Search'}
-          className="members-search-submit staff-secondary staff-page-control disabled:opacity-50 disabled:cursor-not-allowed"
+          className="members-search-submit staff-primary staff-page-control disabled:opacity-50 disabled:cursor-not-allowed [--primary:#2563eb] [--primary-hover:#1d4ed8] [--primary-foreground:#ffffff]"
         >
           <Search size={18} aria-hidden="true" className="md:hidden" />
           <span className="hidden md:inline">{isSearching ? 'Searching...' : 'Search'}</span>

@@ -20,6 +20,7 @@ export default function Footer({ onLogin }) {
           <a href="#home" aria-label="Back to top" className="life-circle"><ArrowUp /></a>
         </div>
         <div className="life-credits">
+          {import.meta.env.DEV && <Link to="/admin-signup">Admin signup</Link>}
           <span>© {new Date().getFullYear()} {gym.name}, {gym.city}. {gym.tagline}.</span>
           <a href="https://synapselabs.vercel.app/" target="_blank" rel="noreferrer">Designed by Synapse Labs</a>
         </div>

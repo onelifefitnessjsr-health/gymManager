@@ -1,7 +1,8 @@
+import WhatsAppIcon from "./WhatsAppIcon";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 // ArrowUpRight hidden with the Registration link below (kept for future use).
-import { /* ArrowUpRight, */ Menu, MessageCircle, UserRound, X } from "lucide-react";
+import { /* ArrowUpRight, */ Menu, UserRound, X } from "lucide-react";
 import SiteBrand from "@/components/public-site/SiteBrand";
 
 import { whatsapp } from "../utils/membership";
@@ -59,14 +60,9 @@ export default function Navbar({ onLogin }) {
           </button>
         </div>
       </div>
-      {import.meta.env.DEV && !menu && (
-        <nav aria-label="Local admin" className="life-dev-admin">
-          <Link to="/admin-signup">Admin signup</Link>
-        </nav>
-      )}
     </header>
     {active !== 'home' && active !== 'contact' && !menu && (
-      <a href={whatsapp} target="_blank" rel="noreferrer" className="life-chat" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><MessageCircle /></a>
+      <a href={whatsapp} target="_blank" rel="noreferrer" className="life-chat" aria-label="Chat on WhatsApp" title="Chat on WhatsApp"><WhatsAppIcon /></a>
     )}
     </>
   );

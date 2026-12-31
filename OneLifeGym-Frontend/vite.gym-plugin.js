@@ -18,7 +18,7 @@ export default function gymPlugin() {
     name: 'gym-config',
     transformIndexHtml(html) {
       return html
-        .replaceAll('%GYM_IMAGE%', escapeHtml(gymConfig.seo.siteUrl + gymConfig.hero.photos[0]))
+        .replaceAll('%GYM_IMAGE%', escapeHtml(gymConfig.seo.siteUrl + gymConfig.hero.image))
         .replaceAll('%GYM_TITLE%', escapeHtml(gymConfig.seo.title))
         .replaceAll('%GYM_DESCRIPTION%', escapeHtml(gymConfig.seo.description))
         .replaceAll('%GYM_FAVICON%', escapeHtml(gymConfig.seo.faviconUrl))

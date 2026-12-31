@@ -45,7 +45,16 @@
   }
 }
 
+@keyframes route-enter {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 @media (prefers-reduced-motion: no-preference) {
+  .route-enter {
+    animation: route-enter 220ms cubic-bezier(.22, 1, .36, 1);
+  }
+
   a:nth-of-type(2) .logo {
     animation: logo-spin infinite 20s linear;
   }

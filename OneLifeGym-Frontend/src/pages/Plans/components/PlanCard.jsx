@@ -10,7 +10,7 @@ export default function PlanCard({ plan, open, change, busy }) {
         <h2 className="text-lg font-bold [overflow-wrap:anywhere]">{plan.name}</h2>
         <span className={'rounded-full px-3 py-1 text-xs font-semibold capitalize ' + tone}>{plan.status}</span>
       </div>
-      <p className="my-4 text-sm text-(--muted)"><strong className="text-2xl font-bold text-(--foreground)">{priceText(plan.price)}</strong> / {termText(plan)}</p>
+      <p className="my-4 text-sm text-(--muted)"><strong className="text-2xl font-bold text-[#25d366]">{priceText(plan.price)}</strong> / {termText(plan)}</p>
       {plan.description && <p className="mb-4 whitespace-pre-line text-sm text-zinc-600 [overflow-wrap:anywhere]">{plan.description}</p>}
       <p className="mt-auto text-xs text-zinc-600">{plan.activeMembers} active {plan.activeMembers === 1 ? 'member' : 'members'} · {active && plan.public ? 'Public' : active ? 'Staff only' : 'Unavailable'} · v{plan.version}</p>
       <fieldset aria-label={"Actions for " + plan.name} disabled={busy} className="mt-4 flex flex-wrap gap-3 border-t border-zinc-100 pt-4 text-sm font-semibold [&_button:hover]:underline">

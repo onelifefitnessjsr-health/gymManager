@@ -39,7 +39,7 @@ export default function Plans() {
         <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
           <div><StaffPageTitle compact>Membership plans</StaffPageTitle>
             <p className="mt-1 text-sm text-zinc-600">Changes apply to new assignments and renewals only.</p></div>
-          <button disabled={save.isPending} onClick={() => open({})} className="inline-flex items-center gap-1.5 staff-primary staff-page-control"><Plus size={15}/> Create plan</button>
+          <button disabled={save.isPending} onClick={() => open({})} className="inline-flex items-center gap-1.5 staff-primary staff-page-control [--primary:#2563eb] [--primary-hover:#1d4ed8] [--primary-foreground:#ffffff]"><Plus size={15}/> Create plan</button>
         </header>
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div className="grid w-full grid-cols-4 gap-0.5 rounded-xl border border-(--edge) bg-(--panel) p-1 sm:flex sm:w-auto sm:gap-1">

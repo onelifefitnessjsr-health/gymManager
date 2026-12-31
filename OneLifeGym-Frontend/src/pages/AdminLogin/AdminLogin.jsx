@@ -44,7 +44,7 @@ export default function AdminLogin() {
         <meta name="robots" content="noindex, nofollow" />
       </Helmet>
       <main className="flex min-h-dvh w-full items-center justify-center bg-black px-4 py-6 text-white scheme-dark">
-        <div className="flex w-full max-w-md flex-col gap-6 rounded-xl border border-neutral-800 bg-neutral-950 p-5 sm:p-8">
+        <div className="route-enter flex w-full max-w-md flex-col gap-6 rounded-xl border border-neutral-800 bg-neutral-950 p-5 sm:p-8">
           <div className="flex flex-col gap-2 text-center">
             <h1 className="text-3xl font-bold tracking-tight text-white">Trainer Login</h1>
             <p className="text-sm text-neutral-300">Managers use their email. Admins can also use their username.</p>

@@ -29,11 +29,10 @@ const gymConfig = {
   memberLinks: { whatsappGroup: "", googleReview: "" },
   hero: {
     headline: ["One life.", "Build it", "strong."],
-    intro: "A unisex gym in Sakchi for strength training, cardio, Zumba and yoga. Start with a free 15-minute demo.",
-    photos: ["focus.jpg", "lift.jpg", "boxing.jpg"].map(file => media + file),
+    intro: "Strength training, cardio, Zumba and yoga. Start with a free 15-minute demo.",
+    image: media + "strength.webp",
     film: media + "hero-wide.mp4",
     poster: media + "hero-poster.jpg",
-    music: media + "embrace.mp3",
     visitFilm: media + "cta-wide.mp4",
     visitPoster: media + "cta-poster.jpg",
   },
@@ -51,6 +50,7 @@ const gymConfig = {
     ["Plan your week", "Get a routine with exercises, sets and rest periods that fit your schedule."],
     ["Review your progress", "Track your lifts and check in with a trainer to adjust the plan as you improve."],
   ],
+  programCover: media + "lift.jpg",
   programs: [
     ["strength", "Strength & muscle", "Use plate-loaded machines, benches and barbells for compound lifts. Follow a muscle-group split and track the weight you add each week.", "machines-wall"],
     ["fat-loss", "Fat loss", "Combine lifting with treadmill, bike and cross-trainer sessions. Work through circuits and set manageable weekly targets.", "cardio-corner"],

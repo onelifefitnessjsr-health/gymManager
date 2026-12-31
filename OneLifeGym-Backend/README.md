@@ -11,6 +11,8 @@ npm start        # local development → http://localhost:3000
 
 `npm start` loads the private `.env.example` for local development. Use a local database and a separate development JWT secret. Reserve `.env` for deployment through the production handler. Never commit either file.
 
+For `GET /plans/public` only, local development can omit `GYM_ID` when the loopback database has exactly one admin. For multiple gyms, set the intended gym ID explicitly. Production always requires `GYM_ID`. Only active plans marked public appear on the landing page.
+
 ## Request and session controls
 
 The package entry and deployment handler are `api/app.js`. Direct development startup listens on loopback only. The production API requires a named remote MongoDB database with TLS, a lowercase 24-hex-character `GYM_ID`, and a separate random `JWT_SECRET` of at least 32 bytes. The admin creation command runs before the gym ID is available. Missing runtime configuration returns 503 on database-backed routes. Use a random `CRON_SECRET` of at least 32 characters for scheduled status updates.

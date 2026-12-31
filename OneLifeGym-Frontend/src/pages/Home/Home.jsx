@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./components/Hero";
@@ -25,17 +25,20 @@ export default function Home({ openLoginOnLoad = false }) {
   const [initialProgram] = useState(() => gym.programs.find(item => item.id === window.location.hash.slice(1)));
   useLandingMotion(root);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const hash = window.location.hash.slice(1);
     const page = window.location.pathname.slice(1);
     const directEnquiry = page === "contact" && window.location.search && window.matchMedia("(max-width: 960px)").matches;
     const target = hash === "pricing" ? "membership" : hash || (directEnquiry ? "enquiry-form" : page);
     if (!target) return;
-    const frame = requestAnimationFrame(() => {
+    const scrollToTarget = () => {
       const section = document.getElementById(target);
       if (section?.tagName === "DETAILS") section.open = true;
       section?.scrollIntoView({ behavior: "instant" });
-    });
+    };
+    // Position the gallery before its entrance animation paints.
+    if (target === "gallery") return scrollToTarget();
+    const frame = requestAnimationFrame(scrollToTarget);
     return () => cancelAnimationFrame(frame);
   }, []);
 

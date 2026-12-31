@@ -9,9 +9,8 @@ export default function Pricing({ query, onChoose }) {
       <div className="life-section life-wrap">
         <p className="life-kicker">Membership</p>
         <h2>Choose <em>your plan.</em></h2>
-        {query.isLoading ? <p>Loading memberships…</p> : query.isError ?
-          <p role="alert">Plans are unavailable. <button className="underline" onClick={() => query.refetch()}>Retry</button></p> :
-          query.data.length === 0 ? <a className="life-link" href="#contact">Ask the team about available memberships <ArrowUpRight/></a> :
+        {query.isLoading ? <p>Loading memberships…</p> :
+          !query.data?.length ? <a className="life-link" href="#contact">Ask the team about available memberships <ArrowUpRight/></a> :
           <div className="life-prices">
             {query.data.map(plan => (
               <button key={plan._id} onClick={() => onChoose(plan._id)}>

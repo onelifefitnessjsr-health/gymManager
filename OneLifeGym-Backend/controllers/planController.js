@@ -1,4 +1,5 @@
 import Plan from '../models/plan.js';
+import Admin from '../models/admin.js';
 import Subscription from '../models/subscription.js';
 import { check, failure, planFields, today } from '../services/planTerms.js';
 
@@ -6,8 +7,14 @@ const fields = 'name duration unit price description version public status';
 export async function listPlans(req, res) {
   try {
     res.set('Cache-Control', 'no-store');
-    const gym_id = req.user?.gym_id || process.env.GYM_ID;
-    check(gym_id && /^[a-f0-9]{24}$/i.test(String(gym_id)), 'Registration is not configured.', 503);
+    let gym_id = req.user ? req.user.gym_id : process.env.GYM_ID;
+    // A local installation can have a single owner before GYM_ID is configured.
+    if (!req.user && !gym_id && process.env.NODE_ENV === 'development' && !process.env.VERCEL &&
+        ['localhost', '127.0.0.1'].includes(Admin.db.host)) {
+      const owners = await Admin.find({ role: 'admin' }).select('_id').limit(2).lean();
+      if (owners.length === 1) gym_id = owners[0]._id;
+    }
+    check(gym_id && /^[a-f0-9]{24}$/i.test(String(gym_id)), 'Membership plans are not configured.', 503);
     const admin = req.user?.role === 'admin';
     const filter = { gym_id };
     if (!admin || req.query.active === 'true') filter.status = 'active';

@@ -55,7 +55,7 @@ export default function Expenses() {
       <div className="mx-auto max-w-6xl px-4 pb-6 sm:px-8 sm:pb-10">
         <header className="mb-6 flex flex-wrap items-center justify-between gap-2">
           <StaffPageTitle>Expenses</StaffPageTitle>
-          <button className="staff-primary flex min-h-10 sm:min-h-9 items-center gap-1.5 px-2.5 py-2 text-xs sm:text-[13px]"
+          <button className="staff-primary flex min-h-10 sm:min-h-9 items-center gap-1.5 px-2.5 py-2 text-xs sm:text-[13px] [--primary:#2563eb] [--primary-hover:#1d4ed8] [--primary-foreground:#ffffff]"
             onClick={() => edit({ requestId: crypto.randomUUID(), date: month === current ? today : month + '-01' })}><Plus size={14}/> Add expense</button>
         </header>
         <div className="mb-5 flex flex-wrap items-end justify-between gap-3 text-sm font-medium">

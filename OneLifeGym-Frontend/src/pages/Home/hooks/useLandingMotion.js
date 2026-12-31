@@ -8,7 +8,7 @@ export default function useLandingMotion(scope) {
   useGSAP(() => {
     const media = gsap.matchMedia();
     media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(".life-intro > *", { y: 18, opacity: 0, duration: 0.58, stagger: 0.07, ease: "power3.out" });
+      gsap.from(".life-intro > *, .life-offer > *", { y: 18, opacity: 0, duration: 0.58, stagger: 0.07, ease: "power3.out" });
       const photo = scope.current.querySelector("[data-slide]");
       if (photo) {
         gsap.fromTo(photo, { x: -64, opacity: 0 }, {

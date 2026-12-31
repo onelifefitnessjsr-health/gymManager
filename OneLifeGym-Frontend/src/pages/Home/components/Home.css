@@ -5,7 +5,7 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 .life-skip:focus { top: 12px; }
 .life-wrap { width: min(88%, 1450px); margin-inline: auto; }
 .life-flex, .life-actions, .life-nav, .life-login, .life-nav nav,
-.life-play, .life-deck, .life-slides, .life-audio, .life-kicker, .life-tool,
+.life-play, .life-kicker, .life-tool,
 .life-heading, .life-link, .life-benefits, .life-footlinks, .life-credits { display: flex; align-items: center; }
 .life-outline {
   display: inline-flex; align-items: center; justify-content: center; gap: 20px;
@@ -15,8 +15,6 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 .life-link:hover svg { transform: translate(2px,-2px); }
 .life-header { position: fixed; inset: 0 0 auto; z-index: 80; border-bottom: 1px solid rgb(255 255 255 / 6%); background: linear-gradient(rgb(7 8 10 / 72%), transparent); transition: background .3s, border-color .3s, backdrop-filter .3s; }
 .life-header.solid { background: rgb(7 8 10 / 76%); backdrop-filter: blur(22px) saturate(140%); border-bottom-color: var(--line); }
-.life-dev-admin { display: flex; justify-content: center; gap: 24px; padding: 7px 12px; font-size: 13px; font-weight: 600; color: var(--gold); background: var(--ink); border-top: 1px solid var(--line); }
-.life-dev-admin a:hover { text-decoration: underline; }
 .life-nav { height: clamp(72px, 6vw, 84px); justify-content: space-between; gap: 24px; transition: height .2s; }
 .solid .life-nav { height: 68px; }
 .life-nav nav { gap: clamp(18px, 2.2vw, 36px); }
@@ -27,43 +25,78 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 .life-actions { gap: clamp(14px, 1.8vw, 28px); }
 .life-login { gap: 8px; }
 .staff-login { white-space: nowrap; }
-@media (min-width: 1024px) and (max-width: 1220px) {
-  .life-nav.life-wrap { width: 96%; gap: 12px; }
-  .life-nav nav#site-links { gap: 14px; }
-  .life-nav .life-actions { gap: 12px; }
-}
 .life-nav .life-btn { white-space: nowrap; flex-shrink: 0; min-height: 40px; padding-inline: 20px; gap: 8px; font-size: 13.5px; }
 .life-menu { display: none; }
-.life-hero {
-  position: relative; isolation: isolate;
-  background:
-    radial-gradient(ellipse 65% 55% at 15% 28%, rgb(255 206 22 / 4.5%), transparent 70%),
-    radial-gradient(ellipse 60% 50% at 85% 20%, rgb(148 163 184 / 5%), transparent 72%),
-    var(--ink);
-}
-.life-art, .life-art::after, .life-art::before { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-.life-art { z-index: -1; }
-.life-art img {
-  position: absolute; width: 79%; height: 100%; right: -12%; object-fit: cover;
-  filter: grayscale(1) contrast(1.13) brightness(1.3);
-  transform: scaleX(-1); animation: life-enter .65s ease-out;
-}
-.life-art .slide-1 { right: -14%; object-position: 55% 42%; }
-.life-art .slide-2 { right: -12%; transform: none; }
-.life-art::after { content: ""; background:
-  linear-gradient(90deg,var(--ink) 0%,var(--ink) 27%,rgb(7 8 10 / 95%) 42%,rgb(7 8 10 / 22%) 61%,transparent 78%),
-  linear-gradient(0deg,var(--ink) 0%,rgb(7 8 10 / 25%) 24%,transparent 60%,rgb(7 8 10 / 68%) 100%); }
-.life-art::before { content: ""; z-index: 1; opacity: .07; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' width='160' height='160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath fill='%23fff' filter='url(%23g)' opacity='.85' d='M0 0h160v160H0z'/%3E%3C/svg%3E"); }
 @keyframes life-enter { from { opacity: .3; } to { opacity: 1; } }
-.life-stage { min-height: max(640px, calc(100svh - 92px)); display: flex; flex-direction: column; padding-top: clamp(104px, 8.5vw, 138px); }
-.life-intro { margin-block: auto; padding-block: 36px; }
+
+.life-hero { position: relative; isolation: isolate; background: var(--ink); }
+.life-art { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.life-art img { width: 100%; height: 100%; object-fit: cover; object-position: center top; }
+.life-stage.life-wrap { position: relative; width: 92%; height: clamp(35vw, 100svh, 56.25vw); }
+@media (min-width: 701px) {
+  .life-intro, .life-offer { position: absolute; inset-block: 0; height: fit-content; margin-block: auto; }
+  .life-intro { left: 1.5%; }
+  .life-offer { left: 74%; width: 25%; }
+}
+.life-intro .life-kicker { font-size: 1.34vw; color: white; text-transform: none; letter-spacing: 0; font-weight: 500; margin-bottom: 1.5vw; }
+.life-intro .life-kicker::before { display: none; }
+.life-intro .life-kicker svg { color: var(--gold); fill: currentColor; width: 1.55vw; height: auto; }
+.life-intro .life-kicker circle { fill: var(--ink); }
+.life-site h1 { font: 800 6.05vw/.92 "Outfit Variable", sans-serif; letter-spacing: -.055em; }
+.life-offer p { font-size: 1.82vw; line-height: 1.18; margin-bottom: 2.5vw; }
+.life-offer .life-flex { flex-direction: column; align-items: flex-start; gap: 1.6vw; }
+.life-offer .life-btn { min-height: max(44px, 3.7vw); font-size: 1.65vw; font-weight: 700; gap: .8vw; padding-inline: 1.85vw; }
+.life-offer .life-btn svg { width: 1.65vw; height: auto; stroke-width: 2.7; }
+.life-offer .life-play { font-size: 1.35vw; gap: 1vw; min-height: 44px; }
+.life-offer .life-play span { width: 3vw; height: 3vw; border: 2px solid; }
+@media (min-width: 1024px) {
+  .life-art img {
+    object-fit: contain;
+    object-position: center bottom;
+    mask-image: linear-gradient(90deg, transparent, black 12% 88%, transparent);
+    width: min(100%, 177.78svh);
+    margin-inline: auto;
+  }
+  .life-nav.life-wrap { width: 92%; height: max(56px, 4.75vw); }
+  .life-nav .life-brand { gap: 1vw; }
+  .life-nav .life-brand img {
+    width: 6.8vw;
+    height: 6.8vw;
+    transform: translateY(1.05vw);
+    clip-path: polygon(0 0, 100% 0, 100% 57%, 88% 57%, 80% 79%, 50% 100%, 20% 79%, 12% 57%, 0 57%);
+  }
+  .solid .life-nav .life-brand img { height: 4.5vw; clip-path: none; transform: none; }
+  .life-nav .life-brand span { font-size: 1.55vw; border-left: 1px solid; padding-left: 1.1vw; }
+  .life-nav nav#site-links { gap: 2.55vw; }
+  .life-nav nav a { font-size: max(13px, 1.22vw); }
+  .life-nav .staff-login { border: 1.5px solid var(--gold); border-radius: 99px; font-size: clamp(13px, 1.05vw, 19px); padding: .42vw 1.2vw; min-height: 38px; }
+  .staff-login svg { color: var(--gold); width: clamp(16px, 1.2vw, 22px); height: auto; }
+}
+@media (min-width: 701px) and (max-width: 1023px) {
+  .life-stage.life-wrap { height: calc(56.25vw + 56px); }
+  .life-art { top: 56px; }
+  .life-intro .life-kicker, .life-offer .life-play { font-size: 14px; }
+  .life-offer { left: 72%; width: 28%; }
+  .life-offer p { font-size: max(16px, 1.9vw); }
+  .life-offer .life-btn { font-size: max(13px, 1.7vw); }
+}
+@media (max-width: 700px) {
+  .life-stage.life-wrap { height: auto; padding: calc(62px + min(82vw, 410px)) 0 28px; }
+  .life-art { top: 60px; height: min(105vw, 525px); mask-image: linear-gradient(black 66%, transparent); }
+  .life-intro .life-kicker { font-size: 14px; margin-bottom: 12px; text-shadow: 0 1px 4px black; }
+  .life-intro .life-kicker svg { width: 17px; }
+  .life-site h1 { font-size: clamp(42px, 12vw, 66px); text-wrap: balance; }
+  .life-site h1 br:last-of-type { display: none; }
+  .life-site h1 em { margin-left: .18em; }
+  .life-offer p { margin-block: 16px 22px; font-size: 16px; line-height: 1.4; max-width: 28em; }
+  .life-offer .life-flex { flex-direction: row; align-items: center; flex-wrap: wrap; gap: 4vw; }
+  .life-offer .life-btn svg { width: 17px; }
+}
+
 .life-kicker { gap: 10px; width: fit-content; color: var(--gold); font-size: 11px; font-weight: 600; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 18px; }
 .life-kicker::before { content: ""; width: 22px; height: 1px; background: currentColor; opacity: .8; }
-.life-intro .life-kicker::before { display: none; }
-.life-site h1, .life-site section h2 { font-family: var(--display); text-transform: uppercase; font-weight: 700; }
-.life-site h1 { width: fit-content; font-size: clamp(46px, 6.2vw, 96px); letter-spacing: -.045em; line-height: .96; }
+.life-site section h2 { font-family: var(--display); text-transform: uppercase; font-weight: 700; }
 .life-site :is(h1, h2) em { font-style: normal; color: var(--gold); }
-.life-intro > p { color: #b9bfc9; font-size: clamp(16px, 1.22vw, 19px); max-width: 28em; line-height: 1.6; margin: 22px 0 30px; text-wrap: pretty; }
 .life-flex { gap: 24px; }
 .life-play { gap: 12px; font-size: 14px; font-weight: 500; letter-spacing: -.005em; }
 .life-play span, .life-circle {
@@ -73,16 +106,8 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 .life-play span { width: 44px; height: 44px; padding-left: 2px; }
 .life-play:hover span, .life-circle:hover, .life-outline:hover { background: #f4f6f9; color: var(--ink); border-color: #f4f6f9; }
 .life-circle svg { width: 17px; }
-.life-deck { justify-content: space-between; padding-block: 12px 32px; }
-.life-slides { gap: 10px; font-size: 12px; font-weight: 600; letter-spacing: .1em; font-variant-numeric: tabular-nums; }
-.life-slides span:first-of-type { margin-left: 12px; }
-.life-slides span:last-child { color: var(--muted); }
-.life-track { width: 88px; height: 1px; background: rgb(255 255 255 / 24%); }
-.life-track i { display: block; height: 2px; margin-top: -.5px; background: var(--gold); transition: width .35s; }
-.life-audio { font-size: 11px; font-weight: 500; text-transform: uppercase; gap: 9px; letter-spacing: .16em; min-height: 40px; color: var(--muted); }
-.life-audio:hover, .life-audio[aria-pressed=true] { color: var(--gold); }
 .life-equipment { border-block: 1px solid var(--line); background: var(--surface); box-shadow: inset 0 1px 0 rgb(255 255 255 / 4%); }
-.life-equipment > div { display: grid; grid-template-columns: repeat(4,1fr); min-height: 94px; align-items: center; }
+.life-equipment > .equipment-grid { display: grid; grid-template-columns: repeat(4,1fr); min-height: 94px; align-items: center; }
 .life-tool { gap: clamp(12px,1.2vw,20px); justify-content: center; padding: 6px 16px; }
 .life-tool + .life-tool { border-left: 1px solid var(--line); }
 .life-tool:first-child { justify-content: start; padding-left: 0; }
@@ -99,7 +124,7 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   background-size: 56px 56px;
   border-block: 1px solid var(--line);
 }
-.life-split, .life-programs { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; }
+.life-split { display: grid; grid-template-columns: 1fr 1fr; gap: 7%; align-items: center; }
 .life-site section h2 { font-size: clamp(34px,4.4vw,68px); line-height: 1.02; letter-spacing: -.04em; }
 .life-photo { height: clamp(520px,48vw,810px); position: relative; overflow: hidden; border-radius: 14px; }
 .life-photo::after, .life-gallery button::after {
@@ -127,7 +152,41 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 .life-pillars li:hover { border-top-color: rgb(255 206 22 / 55%); }
 .life-pillars span { font-family: var(--display); font-size: clamp(13px, 1vw, 15px); font-weight: 600; font-variant-numeric: tabular-nums; line-height: 1; color: var(--gold); letter-spacing: .1em; }
 .life-pillars strong { font-size: clamp(15px, 1.08vw, 17px); font-weight: 500; letter-spacing: -.01em; line-height: 1.3; color: #f4f6f9; }
-.life-programs > div:first-child { border-top: 1px solid var(--line); }
+#programs { background: #101012; }
+.program-more, .program-details { display: flex; align-items: center; }
+.program-heading { margin-bottom: clamp(24px, 3vw, 46px); }
+.program-heading .life-kicker { gap: 6px; letter-spacing: .04em; margin-bottom: 10px; font-size: 13px; }
+.program-heading .life-kicker::before { display: none; }
+.program-heading .life-kicker svg { width: 19px; height: 19px; fill: var(--gold); color: var(--ink); }
+.program-heading h2, .program-card strong { text-transform: uppercase; font-family: "Outfit Variable", sans-serif; }
+.program-more { margin: clamp(24px, 3vw, 40px) auto 0; min-height: 44px; gap: 18px; padding: 6px 6px 6px 20px; border-radius: 99px; font-weight: 700; font-size: 13px; text-transform: uppercase; color: var(--ink); background: var(--gold); }
+.program-more svg { border-radius: 50%; background: var(--ink); color: var(--gold); width: 34px; height: 34px; padding: 7px; }
+.program-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-areas: "pt yoga conditioning photo" "pt loss conditioning photo";
+  grid-auto-rows: 1fr; gap: clamp(10px, 1vw, 18px);
+}
+.program-card, .program-cover { border-radius: 15px; }
+.program-cover { grid-area: photo; width: 100%; height: 100%; min-height: 0; object-fit: cover; object-position: 58% center; }
+.program-card {
+  display: flex; flex-direction: column; align-items: flex-start; text-align: left;
+  padding: clamp(20px, 2.35vw, 40px); background: #202023;
+}
+.program-card:hover { background: #29292d; }
+.program-icon { width: clamp(32px, 3.3vw, 54px); height: auto; color: var(--gold); stroke-width: 2.4; margin-bottom: 1.65vw; }
+.program-card strong { font-size: clamp(18px, 1.75vw, 29px); font-weight: 700; line-height: 1.06; letter-spacing: -.03em; }
+.program-card > span { font-size: clamp(14px, 1.1vw, 18px); line-height: 1.5; margin-top: 12px; color: #d0d0d3; }
+.program-personal-training { grid-area: pt; }
+.program-personal-training strong { margin-top: auto; font-size: clamp(22px, 2.15vw, 36px); }
+.program-card .program-details { margin-top: clamp(24px, 3vw, 48px); gap: 9px; color: var(--gold); font-weight: 600; text-transform: uppercase; font-size: 13px; }
+.program-yoga { grid-area: yoga; }
+.program-fat-loss { grid-area: loss; background: var(--gold); color: var(--ink); }
+.program-fat-loss:hover { background: #ffdb4d; }
+.program-fat-loss .program-icon, .program-fat-loss > span { color: inherit; }
+.program-conditioning { grid-area: conditioning; }
+.program-conditioning .program-icon { margin-bottom: 2.5vw; }
+.life-programs[hidden] { display: none; }
+.life-programs { margin-top: 40px; border-top: 1px solid var(--line); }
 .life-program { border-bottom: 1px solid var(--line); }
 .life-program > button, .life-details summary { width: 100%; text-align: left; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 17px 0; font-family: var(--display); font-size: clamp(17px,1.35vw,21px); font-weight: 600; letter-spacing: -.02em; }
 .life-program svg { width: 18px; }
@@ -135,19 +194,18 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 .life-benefits { flex-wrap: wrap; gap: 8px; margin-top: 30px; }
 .life-benefits li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border: 1px solid var(--line); border-radius: 999px; background: rgb(255 255 255 / 3%); font-size: 12.5px; letter-spacing: .01em; color: #d5dae2; }
 .life-benefits svg { color: var(--gold); flex-shrink: 0; }
-.life-programs { margin-top: 40px; align-items: start; }
-.life-programs .life-photo { position: sticky; top: 96px; height: clamp(440px,46vw,700px); }
 .life-program > button { font-size: clamp(19px,1.5vw,25px); }
 .life-link { color: var(--gold); width: fit-content; font-size: 14px; gap: 8px; padding-block: 14px 22px; font-weight: 600; letter-spacing: -.005em; }
 .life-link svg { width: 16px; }
-.life-marquee { display: flex; overflow: hidden; background: var(--gold); color: var(--ink); padding-block: 12px; }
-.life-marquee div { display: flex; flex: none; animation: life-ticker 36s linear infinite; }
-.life-marquee:hover div { animation-play-state: paused; }
-.life-marquee span { font: 600 clamp(15px,1.6vw,21px)/1.3 var(--display); letter-spacing: .14em; text-transform: uppercase; white-space: nowrap; }
-.life-marquee span::after { content: "◆"; font-size: .5em; margin-inline: 1.4em; vertical-align: .18em; opacity: .5; }
-@keyframes life-ticker { to { transform: translateX(-100%); } }
 .life-heading { align-items: end; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-bottom: 36px; }
 .life-outline { background: transparent; color: #f4f6f9; border: 1px solid var(--line-strong); min-height: 44px; font-size: 13.5px; font-weight: 500; padding-inline: 22px; gap: 12px; }
+.life-gallery-videos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 360px), 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
+}
+.life-gallery-videos video { width: 100%; aspect-ratio: 16/9; border-radius: 14px; background: var(--ink); }
 .life-gallery {
   display: grid;
   grid-template-columns: 8fr 3fr 13fr;
@@ -172,7 +230,7 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 .life-gallery button:hover span, .life-gallery button:focus-visible span { color: var(--gold); transform: translateY(-2px); }
 .life-dialog { margin: auto; background: #090a0b; width: min(94vw,1100px); max-height: 94dvh; color: white; border: 1px solid var(--line); border-radius: 12px; }
 .life-dialog::backdrop { background: #000e; }
-.life-dialog video, .life-dialog img { display: block; width: 100%; max-height: 78dvh; object-fit: contain; }
+.life-dialog img { display: block; width: 100%; max-height: 78dvh; object-fit: contain; }
 .life-dialog .close { position: absolute; z-index: 2; top: 12px; right: 12px; background: #090909db; color: white; }
 .life-caption { display: flex; align-items: center; justify-content: space-between; padding: 12px; gap: 10px; font-size: 15px; text-align: center; }
 .life-caption .life-circle { flex-shrink: 0; }
@@ -235,11 +293,11 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
 .life-visit iframe { filter: grayscale(1) contrast(1.06); }
 .life-chat {
   position: fixed; bottom: 22px; right: 22px; z-index: 24;
-  display: grid; place-items: center; background: #146b42; color: white;
+  display: grid; place-items: center; background: #25d366; color: white;
   width: 50px; height: 50px; border-radius: 50%; border: 1px solid #ffffff44;
   box-shadow: 0 4px 20px #0006;
 }
-.life-chat:hover { transform: translateY(-3px); background: #11794a; }
+.life-chat:hover { transform: translateY(-3px); background: #1db954; }
 .life-footer { background: var(--ink); border-top: 1px solid var(--line); }
 .life-footlinks, .life-credits { justify-content: space-between; gap: 20px; flex-wrap: wrap; }
 .life-footlinks { padding: 36px 0; font-size: 14px; }
@@ -253,7 +311,7 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-actions { gap: 16px; }
   .life-tool { padding-inline: 12px; gap: 10px; }
   .life-tool p { max-width: 16ch; }
-  .life-split, .life-programs { gap: 5%; }
+  .life-split { gap: 5%; }
   .life-prices { gap: 8px; }
   .life-prices button { padding: 16px; }
   .life-prices button > span { font-size: 16px; }
@@ -267,16 +325,14 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-nav nav a::after { display: none; }
   .life-actions .staff-login { display: none; }
   .life-menu { display: grid; place-items: center; height: 44px; width: 36px; }
-  .life-site h1 { font-size: 7.4vw; }
-  .life-intro > p { max-width: 55%; }
-  .life-art img { width: 84%; right: -12%; }
-  .life-equipment > div { grid-template-columns: repeat(2,1fr); padding: 12px 0; }
+  .life-equipment > .equipment-grid { grid-template-columns: repeat(2,1fr); padding: 12px 0; }
   .life-tool, .life-tool:first-child, .life-tool:last-child { justify-content: start; padding: 16px 20px; gap: 16px; }
   .life-tool:nth-child(odd) { border-left: none; padding-left: 0; }
   .life-tool p { max-width: none; font-size: 13px; }
   .life-split { grid-template-columns: 1fr; gap: 42px; }
   .life-split > .life-photo { height: 54vw; }
-  .life-programs { grid-template-columns: 1fr .87fr; }
+  .program-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-areas: "pt yoga" "pt loss" "conditioning photo"; }
+  .program-conditioning { justify-content: center; }
   .life-prices { grid-template-columns: repeat(6,1fr); gap: 12px; }
   .life-prices button { grid-column: span 2; min-height: 174px; }
   .life-prices button:nth-last-child(-n+2) { grid-column: span 3; }
@@ -294,29 +350,21 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-login { min-height: 44px; width: 27px; justify-content: center; }
   .life-nav .life-btn { min-height: 39px; padding: 0 13px; gap: 5px; font-size: 13px; }
   .life-nav .life-btn svg { width: 16px; }
-  .life-stage { min-height: max(670px,92svh); padding-top: max(205px,30svh); }
-  .life-art img, .life-art .slide-1, .life-art .slide-2 { width: 100%; right: 0; height: 66%; object-position: 56% center; }
-  .life-art::after { background: linear-gradient(0deg,#070809 0%,#070809 34%,#07080999 54%,transparent 76%,#07080999 100%), linear-gradient(90deg,#07080975,transparent 82%); }
-  .life-intro { margin: auto 0 0; padding: 40px 0 34px; }
   .life-kicker { font-size: 11px; margin-bottom: 16px; }
-  .life-site h1 { font-size: clamp(36px, 10.2vw, 58px); line-height: 1.02; }
-  .life-intro > p { max-width: 27em; font-size: 15.5px; margin: 18px 0 24px; }
   .life-flex { gap: 20px; }
-  .life-site .life-flex .life-btn { font-size: 14px; min-height: 50px; padding: 0 19px; gap: 12px; }
-  .life-play { gap: 9px; font-size: 14px; }
-  .life-play span, .life-slides .life-circle { width: 38px; height: 38px; }
-  .life-deck { padding-block: 10px 24px; }
-  .life-slides { gap: 8px; font-size: 12px; }
-  .life-slides span:first-of-type { margin-left: 4px; }
-  .life-track { width: 55px; }
-  .life-audio { font-size: 10px; letter-spacing: .09em; gap: 7px; }
-  .life-equipment > div { align-items: stretch; }
-  .life-tool, .life-tool:first-child, .life-tool:last-child { padding: 11px 10px; gap: 10px; align-items: flex-start; }
-  .life-tool:nth-child(odd) { padding-left: 0; }
-  .life-tool:nth-child(even) { padding-right: 0; padding-left: 15px; }
-  .life-tool svg { width: 23px; }
-  .life-tool h3 { font-size: 15px; }
-  .life-tool p { font-size: 12px; line-height: 1.35; }
+  .life-site .life-flex .life-btn { font-size: 14px; min-height: 44px; padding: 0 14px; gap: 7px; }
+  .life-offer .life-play { gap: 9px; font-size: 14px; }
+  .life-offer .life-play span { width: 38px; height: 38px; }
+  .equipment-slider { display: flex; align-items: center; min-height: 84px; }
+  .equipment-slider.life-wrap { width: 92%; }
+  .equipment-arrow { display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; color: var(--gold); opacity: .6; }
+  .equipment-arrow svg:first-child { opacity: .55; margin-right: -10px; }
+  .equipment-arrow:is(:active, :focus-visible) { opacity: 1; }
+  .equipment-slider .swiper { flex: 1; min-width: 0; }
+  .equipment-slider .swiper-wrapper { align-items: center; }
+  .equipment-slider .life-tool { justify-content: start; padding: 10px 0 10px 10px; gap: 12px; }
+  .equipment-slider .life-tool svg { width: 30px; }
+  .equipment-slider .life-tool p { font-size: 13px; line-height: 1.35; }
   .life-section { padding-block: 60px; }
   .life-site section h2 { font-size: clamp(32px,8.6vw,48px); }
   .life-split > .life-photo { height: 95vw; }
@@ -324,9 +372,18 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-pillars { gap: 16px 18px; }
   .life-benefits { margin-top: 24px; gap: 8px; }
   .life-benefits li { padding: 6px 12px; font-size: 12.5px; }
-  .life-programs { display: flex; flex-direction: column-reverse; gap: 22px; margin-top: 30px; }
-  .life-programs > div { width: 100%; }
-  .life-programs .life-photo { position: relative; top: 0; height: 60vw; }
+  .program-heading .life-kicker { font-size: 10px; }
+  #programs .program-heading h2 { font-size: clamp(24px, 8vw, 48px); }
+  .program-more { font-size: 12px; gap: 12px; padding: 6px 6px 6px 16px; }
+  .program-more svg { width: 30px; height: 30px; }
+  .program-card { padding: clamp(12px, 3.5vw, 22px); }
+  .program-card, .program-cover { border-radius: 11px; }
+  .program-card strong { font-size: clamp(15px, 4vw, 21px); }
+  .program-personal-training strong { font-size: clamp(17px, 4.6vw, 26px); }
+  .program-card > span { font-size: 13px; margin-top: 9px; }
+  .program-card .program-details { font-size: 11px; margin-top: 22px; gap: 4px; }
+  .program-grid .program-icon { margin-bottom: 18px; }
+  .life-programs { margin-top: 30px; }
   .life-program button { font-size: 19px; }
   .life-program .life-link { font-size: 15px; }
   .life-gallery { grid-auto-rows: clamp(74px, 21vw, 118px); gap: 7px; }
@@ -342,9 +399,11 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-prices strong { margin-top: 10px; }
   .life-prices small { font-size: 12px; }
   .life-fields, .life-extras, .life-visit { grid-template-columns: 1fr; }
-  .life-footlinks { display: grid; grid-template-columns: 1fr 1fr; font-size: 14px; justify-items: start; }
-  .life-footlinks .life-brand { grid-column: span 2; }
-  .life-credits { gap: 12px; flex-direction: column; align-items: start; }
+  .life-footlinks { display: grid; grid-template-columns: 1fr 1fr; justify-items: start; gap: 4px 16px; padding: 24px 0 16px; }
+  .life-footlinks .life-brand { grid-area: 1 / 1 / 2 / -1; width: fit-content; }
+  .life-footlinks .life-circle { grid-area: 1 / 2; justify-self: end; }
+  .life-footlinks > :not(.life-brand, .life-circle) { display: flex; align-items: center; min-height: 40px; }
+  .life-credits { gap: 10px; flex-direction: column; align-items: start; text-wrap: balance; }
 }
 @media (max-width: 440px) {
   .life-nav.life-wrap { width: 92%; }
@@ -361,8 +420,7 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-actions { gap: 6px; }
   .life-flex { gap: 12px; }
   .life-site .life-flex .life-btn { padding-inline: 14px; gap: 6px; }
-  .life-play { font-size: 13px; gap: 6px; }
-  .life-tool { flex-direction: column; }
+  .life-offer .life-play { font-size: 13px; gap: 6px; }
 }
 @media (max-width: 355px) {
   .life-brand span { font-size: 13.5px; }
@@ -370,11 +428,9 @@ html:has(.life-site dialog[open]) { overflow: hidden; }
   .life-nav .life-menu { width: 28px; }
   .life-flex { gap: 10px; }
   .life-site .life-flex .life-btn { padding-inline: 11px; font-size: 13px; }
-  .life-play span { width: 32px; height: 32px; }
-  .life-track { width: 30px; }
+  .life-offer .life-play span { width: 32px; height: 32px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html:has(.life-site) { scroll-behavior: auto; }
   .life-site *, .life-site *::after { animation: none !important; transition: none !important; }
-  .life-marquee { display: none; }
 }

@@ -75,6 +75,7 @@
   .members-search-submit { inset-inline-start: 0; }
   .members-search-clear { inset-inline-end: 0; }
   .members-search .members-search-submit:disabled { opacity: 1; }
+  .all-members-page .members-search .members-search-submit:enabled:hover { background: transparent; }
   .members-search :is(.members-search-submit, .members-search-clear):focus-visible { outline-offset: -3px; }
 
   .members-cards > button {

@@ -9,6 +9,7 @@ async function fetchPlans(scope) {
   let after;
   do {
     const { data } = await apiClient.get(scope === 'public' ? '/plans/public' : '/plans', {
+      ...(scope === 'public' && { timeout: 10000, withCredentials: false }),
       params: { after, active: scope === 'active' }
     });
     result.push(...data.plans);
@@ -25,6 +26,7 @@ export function usePlans(scope = 'active') {
   return useQuery({
     queryKey: ['plans', scope, scope === 'public' ? null : account],
     queryFn: () => fetchPlans(scope),
+    refetchInterval: query => scope === 'public' && query.state.status === 'error' ? 30000 : false,
     enabled: scope === 'public' || (scope === 'all' ? account?.role === 'admin' : Boolean(account)),
   });
 }

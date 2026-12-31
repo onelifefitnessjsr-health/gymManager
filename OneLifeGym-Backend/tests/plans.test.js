@@ -127,8 +127,14 @@ test('isolated gym onboarding, approvals, access, snapshots, renewals and linked
   const password = randomUUID();
   const hash = await bcrypt.hash(password, 4);
   const owner = await Admin.create({ name: 'Owner', email: 'owner@example.invalid', gym_name: 'Test', password: hash });
-  process.env.GYM_ID = String(owner._id);
+  delete process.env.GYM_ID;
+  await call('', 'GET', '/plans/public', undefined, 503);
+  process.env.NODE_ENV = 'development';
+  assert.deepEqual((await call('', 'GET', '/plans/public')).plans, []);
   const otherGym = await Admin.create({ name: 'Other', email: 'other@example.invalid', gym_name: 'Other', password: hash });
+  await call('', 'GET', '/plans/public', undefined, 503);
+  process.env.NODE_ENV = 'production';
+  process.env.GYM_ID = String(owner._id);
   await Manager.create({ name: 'Staff', email: 'staff@example.invalid', gym_id: owner._id, password: hash });
   async function call(cookie, method, path, body, expected = 200) {
     const response = await fetch('http://127.0.0.1:' + server.address().port + path, {

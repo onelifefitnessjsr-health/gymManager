@@ -1,5 +1,6 @@
+import WhatsAppIcon from "./WhatsAppIcon";
 import { useState } from "react";
-import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
+import { ArrowUpRight, Mail, MapPin, Phone, Clock } from "lucide-react";
 import gym from "@/config/gym.config";
 import { termText } from "@/utils/plans";
 import { enquiryUrl, phone, whatsapp } from "../utils/membership";
@@ -56,7 +57,7 @@ export default function Location(props) {
             <p><Clock />{contact.hours}</p>
             <a href={"tel:+" + phone}><Phone />{contact.phone}</a>
             {contact.email && <a href={"mailto:" + contact.email}><Mail />{contact.email}</a>}
-            <a href={whatsapp} target="_blank" rel="noreferrer"><MessageCircle />Chat on WhatsApp</a>
+            <a href={whatsapp} target="_blank" rel="noreferrer"><WhatsAppIcon />Chat on WhatsApp</a>
           </div>
           <a className="life-link" href={contact.directionsUrl} target="_blank" rel="noreferrer">Get directions <ArrowUpRight /></a>
           <p className="life-note">Leave outdoor shoes at the entrance. Let your trainer know about injuries or medical conditions before you start.</p>

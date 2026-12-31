@@ -7,8 +7,8 @@ export default function EarningsSummary({ data, variant = 'default' }) {
   return (
     <dl className={'mb-6 grid overflow-hidden sm:grid-cols-3 ' + panel}>
       {[
-        ['Income', data.totalRevenue, 'text-(--foreground)'],
-        ['Expenses', data.totalExpenses, 'text-(--foreground)'],
+        ['Income', data.totalRevenue, 'text-[#25d366]'],
+        ['Expenses', data.totalExpenses, 'text-[#f87171]'],
         ['Net earnings', data.netEarnings, data.netEarnings < 0 ? 'text-red-700' : 'text-emerald-700']
       ].map(([label, value, color]) => (
         <div key={label} className="flex flex-wrap items-center justify-between gap-2 border-gray-200 px-4 py-3 not-last:border-b sm:block sm:p-5 sm:not-last:border-r sm:not-last:border-b-0">

@@ -21,7 +21,7 @@ export default function MembersToolbar({ onAddMember, onSearch }) {
         <div className="grid grid-cols-2 gap-3">
           <button
             onClick={onAddMember}
-            className="staff-primary min-h-11 px-2 py-3 text-xs flex items-center justify-center gap-2 active:opacity-80"
+            className="staff-primary min-h-11 px-2 py-3 text-xs flex items-center justify-center gap-2 active:opacity-80 [--primary:#2563eb] [--primary-hover:#1d4ed8] [--primary-foreground:#ffffff]"
           >
             <Plus size={15} strokeWidth={1.75} className="shrink-0" />
             Add Member
@@ -58,7 +58,7 @@ export default function MembersToolbar({ onAddMember, onSearch }) {
           </button>
           <button
             onClick={onAddMember}
-            className="staff-primary px-3 lg:px-5 min-h-11 py-2.5 text-[13px] leading-5 lg:text-sm whitespace-nowrap flex items-center gap-2 active:opacity-80"
+            className="staff-primary px-3 lg:px-5 min-h-11 py-2.5 text-[13px] leading-5 lg:text-sm whitespace-nowrap flex items-center gap-2 active:opacity-80 [--primary:#2563eb] [--primary-hover:#1d4ed8] [--primary-foreground:#ffffff]"
           >
             <Plus size={17} strokeWidth={1.75} className="shrink-0" />
             Add New Member

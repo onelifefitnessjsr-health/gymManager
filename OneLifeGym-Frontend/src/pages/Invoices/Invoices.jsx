@@ -46,7 +46,7 @@ export default function Invoices() {
                 placeholder="Exact match" className="block h-10 w-full border pr-2 pl-9 text-[13px] font-normal"/>
             </span>
           </label>
-          <button className="staff-primary h-10 px-4 text-[13px]">Search</button>
+          <button className="staff-primary h-10 px-4 text-[13px] [--primary:#2563eb] [--primary-hover:#1d4ed8] [--primary-foreground:#ffffff]">Search</button>
         </form>
       </header>
       {search && (
