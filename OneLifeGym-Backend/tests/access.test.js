@@ -1,4 +1,6 @@
 import test from 'node:test';
+import { Writable } from 'node:stream';
+import cloudinary from '../config/cloudinary.js';
 import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import mongoose from 'mongoose';
@@ -208,6 +210,70 @@ test('mounted application enforces account, gym and role boundaries', {
     assert.equal((await (await call(admin, 'GET', queue)).json()).data.length, 0);
     assert.equal(await Subscription.countDocuments({ user: pending._id }), 1);
     assert.equal((await User.findById(pending._id)).is_approved, false);
+  });
+
+  await t.test('manager photo lookup and first upload stay within active gym profiles', async t => {
+    const progress = async () => (await call(manager, 'GET', '/member/photos/progress')).json();
+    const find = async name => (await call(manager, 'POST', '/member/photos/search', { name })).json();
+    for (const [path, method] of [['progress', 'GET'], ['search', 'POST'], ['add', 'POST']]) {
+      await call('', method, '/member/photos/' + path, undefined, 401);
+      await call(admin, method, '/member/photos/' + path, undefined, 403);
+    }
+    const before = await progress();
+    const now = today();
+    const create = async (fields = {}, offset = 0) => {
+      const m = await User.create({ name: 'Alex Sample', gym_id: ownerId, is_approved: true,
+        phone_number: '9000000001', dob: new Date('1990-04-02'), address: 'Hidden', ...fields });
+      const date = new Date(+now + offset * DAY);
+      await Subscription.create({ user: m._id, gym_id: m.gym_id, planId: ownerId, plan: 'Example', start_date: date, end_date: date });
+      return m;
+    };
+    const member = await create();
+    const duplicate = await create({ phone_number: '9000000002' });
+    await create({ image: 'https://example.invalid/photo.jpg' });
+    await create({ gym_id: other._id });
+    await create({ is_approved: false });
+    await create({ is_banned: true });
+    await create({}, -1);
+    await create({}, 1);
+    await Subscription.create({ user: member._id, gym_id: ownerId, planId: ownerId, plan: 'Overlap',
+      start_date: new Date(+now - DAY), end_date: now });
+    assert.deepEqual(await progress(), { total: before.total + 3, completed: before.completed + 1 });
+    for (const name of ['', 'Al', '.*', '9000000001', '1990-04-02', { $ne: '' }]) {
+      await call(manager, 'POST', '/member/photos/search', { name }, 400);
+    }
+    const matches = await find('alex');
+    assert.equal(matches.rows.length, 2);
+    const row = matches.rows.find(r => r.mobile === '9000000001');
+    assert.deepEqual(Object.keys(row).sort(), ['dob', 'mobile', 'name', 'selection', 'status']);
+    assert.equal(row.status, 'Active');
+    assert.equal(row.dob.slice(0, 10), '1990-04-02');
+    let uploads = 0;
+    t.mock.method(cloudinary, 'config', () => ({ cloud_name: 'fake', api_key: 'fake', api_secret: 'fake' }));
+    t.mock.method(cloudinary.uploader, 'upload_stream', (_, done) => new Writable({
+      write(chunk, encoding, next) { next(); },
+      final(next) { uploads++; done(null, { secure_url: 'https://example.invalid/new.jpg' }); next(); }
+    }));
+    async function upload(selection, extra = false, valid = true) {
+      const data = new FormData();
+      data.set('selection', selection);
+      if (extra) data.set('name', 'Wrong name');
+      const bytes = Buffer.alloc(20);
+      if (valid) bytes.write('ffd8ff', 'hex');
+      data.set('image', new Blob([bytes], { type: 'image/jpeg' }), 'photo.jpg');
+      return (await request('/member/photos/add', { method: 'POST', headers: { origin, cookie: manager }, body: data })).status;
+    }
+    assert.equal(await upload('invalid'), 403);
+    assert.equal(await upload(row.selection, true), 400);
+    assert.equal(await upload(row.selection, false, false), 400);
+    assert.equal(await upload(row.selection), 200);
+    assert.equal(await upload(row.selection), 409);
+    assert.equal((await User.findById(member._id)).image, 'https://example.invalid/new.jpg');
+    assert.equal((await find('alex')).rows.length, 1);
+    assert.deepEqual(await progress(), { total: before.total + 3, completed: before.completed + 2 });
+    await Subscription.deleteMany({ user: duplicate._id, gym_id: ownerId });
+    assert.equal(await upload(matches.rows.find(r => r.mobile === '9000000002').selection), 409);
+    assert.equal(uploads, 1);
   });
 
   await t.test('five-day session expiry is enforced on identity and data requests', async t => {

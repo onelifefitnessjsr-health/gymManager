@@ -20,7 +20,7 @@ The development landing page links to `/admin-signup` and `/dashboardpanel`. Wit
 - Store client-owned assets under `public/one-life/`. The landing page uses local videos and fonts. Keep the music attribution when using the soundtrack.
 - The five public paths `/about`, `/programs`, `/gallery`, `/membership` and `/contact` open sections of the same landing page. The membership buttons preselect a public plan in the contact form. The visitor reviews the message in WhatsApp. The form does not store a member or collect payment.
 - Admins sign in at `/dashboardpanel` and open **Plans** at `/admin/plans`. The catalog starts empty. Create an active plan before onboarding. Check public visibility to offer it on the website and at `/user-register`. A paused or archived plan stays in history. Restore returns an archived plan to paused status.
-- The same sign-in serves managers at `/manager/dashboard`. Managers can add a new member, review, edit and approve pending registrations, and view limited expiry cards. Only admins can renew or edit memberships, set discounts and registration fees, and change transaction dates.
+- The same sign-in serves managers at `/manager/dashboard`. Managers can view limited expiry cards and add missing photos for active members. Enrollment, approvals, profile edits and membership changes remain admin-only.
 - Public registration remains open with the member portal disabled. To re-enable member sign-in, set `VITE_MEMBER_PORTAL_ENABLED=true` in the frontend and `MEMBER_PORTAL_ENABLED=true` in the backend. Both settings default to off.
 - Walk-in onboarding, approvals and renewals require a payment method and record one full payment. Registration can request a public plan. Staff assign an active plan on approval. Existing subscriptions keep the terms saved at assignment.
 - In Member Details → Subscriptions → Add / Renew, admins can pick a custom date or start the day after the current subscription expires. For members without an active subscription, the date picker defaults to today. If a renewal already occupies the following day, the form suggests the first day after the latest booking.
@@ -111,6 +111,6 @@ Open Analytics → View invoices as an admin. Search all issue dates by exact in
 
 ## Staff sign-in
 
-Managers see six recently added members and can open the full Expired and Expiring Soon lists. These dashboard rows and details are read-only and show only name, photo and subscription information.
+Managers see photo progress and read-only Expired and Renewal soon lists. In Add member photo, search by name, confirm the mobile and birth date with the member and ask permission before taking or uploading a picture. Only admins can replace photos.
 
 Use Trainer Login or /dashboardpanel. Admins can use their email or username. In the admin dashboard menu choose Create Manager, enter the manager’s name and email, then set and confirm a password. No email is sent. Log out before switching accounts. Managers use their email and password on the same login page and go to /manager/dashboard. Member sign-in remains separately controlled.

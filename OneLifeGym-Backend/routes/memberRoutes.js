@@ -3,8 +3,17 @@ import * as memberController from '../controllers/memberController.js';
 import { authenticate, requireAdmin, requireManagerOrAdmin } from '../middleware/auth.js';
 import { memberPhoto } from '../middleware/multer.js';
 import { getBirthdaysThisMonth } from '../controllers/birthdayController.js';
+import { limitRequests } from '../middleware/requestLimits.js';
+import { photoProgress, searchPhotos, addPhoto } from '../controllers/managerPhotos.js';
 
 const router = express.Router();
+
+const managerOnly = (req, res, next) => req.user.role === 'manager' ? next() :
+  res.status(403).json({ message: 'Manager access required.' });
+router.get('/photos/progress', authenticate, managerOnly, photoProgress);
+router.post('/photos/search', authenticate, managerOnly,
+  limitRequests('photo-search', 20, 1, req => String(req.user.id)), searchPhotos);
+router.post('/photos/add', authenticate, managerOnly, memberPhoto(3), addPhoto);
 
 // Add new member (Admin only)
 router.post('/add', authenticate, requireAdmin, memberPhoto(3), memberController.addMember);
