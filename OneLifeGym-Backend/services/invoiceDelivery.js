@@ -28,7 +28,8 @@ export async function sendInvoice(admin, id, automatic = false) {
     ...(automatic ? { delivery: 'Unsent' } : { $or: [
       { attemptedAt: { $exists: false } }, { attemptedAt: { $lt: new Date(Date.now() - 60000) } }
     ] })
-  }, { $set: { delivery: 'Sending', attemptedAt: new Date(), mediaHash: hash,
+  }, { $unset: { errorCode: 1, checkedAt: 1, requestId: 1 },
+    $set: { delivery: 'Sending', attemptedAt: new Date(), mediaHash: hash,
     mediaUntil: new Date(Date.now() + 30 * 60000) } });
   check(claim.modifiedCount, 'Recently attempted. Check the status before retrying in a minute.', 409);
   let delivery = 'Unknown', requestId;

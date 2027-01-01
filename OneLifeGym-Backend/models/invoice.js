@@ -10,6 +10,7 @@ const schema = new mongoose.Schema({
   price: Number, discount: Number, fee: Number, total: Number, method: String,
   delivery: { type: String, default: 'Unsent' }, attemptedAt: Date,
   event: { type: String, enum: ['welcome', 'renewed'] }, requestId: String,
+  errorCode: String, checkedAt: Date,
   mediaHash: String, mediaUntil: Date
 });
 schema.index({ admin: 1, user: 1 });

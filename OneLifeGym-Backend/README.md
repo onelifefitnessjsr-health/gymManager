@@ -152,6 +152,8 @@ The Vercel cron calls /api/cron/subscriptionCron at 01:30 UTC (07:00 IST). The l
 
 Invoices have a 30-minute, random media link. Never log or share it. Manual admin resends require fresh confirmation, invalidate older links and are limited to one attempt per minute. The original invoice and payment survive notification failures. The WhatsAppNotice collection records separate per-recipient event claims and provider request IDs for text messages. Invoices keep their own delivery metadata. Accepted means queued. Check Fast2SMS delivery reports before retrying unknown or interrupted requests. Only explicit 429 rejections are retried once automatically.
 
+After subscription processing, the same daily job checks up to 25 pending invoice [delivery reports](https://docs.fast2sms.com/reference/fetch-reports-manually) with two concurrent lookups and a shared five-second provider budget. Unchecked invoices go first. Accepted and Sent remain pending. A failed lookup leaves the previous status intact for a later run. Delivered, Read and Failed end polling, so a later read may remain displayed as Delivered. The check never sends messages. Use the existing Resend action only after confirming consent and checking uncertain attempts.
+
 See the [Fast2SMS template API](https://www.fast2sms.com/whatsapp-api-integration), [account lookup](https://docs.fast2sms.com/reference/get-waba-template-details) and [Vercel cron authentication](https://vercel.com/docs/cron-jobs/manage-cron-jobs).
 
 ## Staff accounts

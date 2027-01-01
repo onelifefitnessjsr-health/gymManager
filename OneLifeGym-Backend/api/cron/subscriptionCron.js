@@ -1,4 +1,5 @@
 import connectDB from '../../config/db.js';
+import { syncReports } from '../../services/whatsappReports.js';
 import { runSubscriptionJob } from '../../jobs/subscriptionCron.js';
 
 export default async function handler(req, res) {
@@ -11,7 +12,8 @@ export default async function handler(req, res) {
   try {
     await connectDB();
     const counts = await runSubscriptionJob();
-    return res.status(counts.Failed ? 500 : 200).json(counts);
+    const reports = await syncReports(process.env.GYM_ID).catch(() => ({ unavailable: true }));
+    return res.status(counts.Failed ? 500 : 200).json({ ...counts, reports });
   } catch {
     return res.status(500).json({ error: 'Subscription job unavailable' });
   }
